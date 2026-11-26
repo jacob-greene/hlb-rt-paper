@@ -4,7 +4,7 @@
 // ENCODE wavelet-smoothed RT bigWigs (108 tracks, 50 cell-line labels)
 // Drug-treatment Repli-seq fractions (Zenodo 10.5281/zenodo.19093559; 4 conditions x 6 fractions)
 //   -> weighted-average J7 wavelet track per condition
-// Every RT track -> per-gene RT score (gene body)
+// Every RT track -> per-gene RT score (TSS +/- 5 kb)
 // ENCODE RNA-seq gene quantifications (104 files, 24 labels)
 //   -> top 5% expressed protein-coding genes per label
 // All -> notebook inputs -> analysis.ipynb (sections 1-5) -> figures.

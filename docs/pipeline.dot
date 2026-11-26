@@ -13,7 +13,7 @@ digraph pipeline {
 
   node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333"];
   GENESETS     [label="GENESETS\nprotein-coding + 66 RD histone genes"];
-  GENE_RT      [label="GENE_RT\nRT score per gene, gene body\n(ENCODE and drug tracks)"];
+  GENE_RT      [label="GENE_RT\nRT score per gene, TSS ± 5 kb\n(ENCODE and drug tracks)"];
   RNASEQ_TOP5  [label="RNASEQ_TOP5\ntop 5% expressed genes"];
   EXTRACT_DRUG [label="EXTRACT_DRUG\n24 fraction bigWigs"];
   WAVELET_DRUG [label="WAVELET_DRUG\nweighted average + J7 wavelet"];

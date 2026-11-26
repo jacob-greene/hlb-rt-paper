@@ -58,7 +58,7 @@ RT_DATA=run/results/notebook_inputs RT_FIGDIR=figures .venv/bin/jupyter nbconver
 |---|---|---|
 | `FETCH_*` | `cache/` | Downloaded inputs, md5-checked |
 | `GENESETS` | `genesets/` | Protein-coding genes (gene-record span and strand from GENCODE) and the 66 RD histone genes |
-| `GENE_RT` | `gene_rt/<track>.parquet` | Gene-body RT score of every protein-coding gene in one track (ENCODE accession or drug condition) |
+| `GENE_RT` | `gene_rt/<track>.parquet` | RT score (TSS +/- 5 kb) of every protein-coding gene in one track (ENCODE accession or drug condition) |
 | `RNASEQ_TOP5` | `rnaseq_top5.parquet` | Top 5% expressed protein-coding genes per label |
 | `EXTRACT_DRUG` | `cache/drug_fractions/` | The 24 drug-treatment fraction bigWigs from the Zenodo archive |
 | `WAVELET_DRUG` | `drug/tracks/` | One RT track per drug condition |
