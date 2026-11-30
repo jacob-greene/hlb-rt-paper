@@ -2,7 +2,7 @@
 
 Replication timing of the replication-dependent histone genes 
 
-We show that unlike the most highly expressed genes, the replication-dependent histone genes replicate late in S-phase and after most of the genome consistently across ENCODE cell lines:
+We show that unlike the most highly expressed genes, the replication-dependent (RD) histone genes replicate late in S-phase and after most of the genome consistently across ENCODE cell lines. The late DNA replication of 66 the RD-dependent histone genes is most pronounced in normal and stem cells and slightly earlier in cancer cell lines:
 
 ![Results](figures/section1_histone_vs_coding.png)
 
