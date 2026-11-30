@@ -6,6 +6,10 @@ We show that unlike the most highly expressed genes, the replication-dependent h
 
 ![Results](figures/section1_histone_vs_coding.png)
 
+## Analysis pipeline
+
+All data is publicly available, mostly at [www.encodeproject.org](https://www.encodeproject.org)
+
 ![Pipeline](docs/pipeline.png)
 
 ## Run
