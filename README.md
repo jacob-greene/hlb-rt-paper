@@ -1,6 +1,9 @@
 # hlb-rt-paper
 
-Replication timing of the replication-dependent histone genes in 50 ENCODE cell lines (hg19).
+Replication timing of the replication-dependent histone genes 
+
+![Results](figures/section1_histone_vs_coding.png)
+We show that unlike most highly expressed genes, the replication-dependent histone genes replicate late in S-phase and after most of the genome in 50 ENCODE cell lines.
 
 ![Pipeline](docs/pipeline.png)
 
