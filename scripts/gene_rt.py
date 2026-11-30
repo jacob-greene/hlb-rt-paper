@@ -1,7 +1,6 @@
 """Per-gene replication-timing (RT) score from one smoothed hg19 RT bigWig.
 
-Used for every track: the ENCODE wavelet-smoothed tracks and the drug-treatment
-tracks of wavelet_rt.py. For every protein-coding gene:
+Used for every ENCODE wavelet-smoothed track. For every protein-coding gene:
   1. Gene signal. Mean signal over TSS +/- 5 kb. A gene with no data in this
      window has no value.
   2. Orientation. If the mean signal of 11 early housekeeping genes is lower than

@@ -1,6 +1,6 @@
 # hlb-rt-paper
 
-Replication timing of the replication-dependent histone genes in 50 ENCODE cell lines (hg19) and under ATR inhibition.
+Replication timing of the replication-dependent histone genes in 50 ENCODE cell lines (hg19).
 
 ![Pipeline](docs/pipeline.png)
 
@@ -44,7 +44,7 @@ Set `slurm_options` in the params file:
 | `--qc` | `true` | Run the UW track QC |
 | `--python` | `../.venv/bin/python` | Python of the uv environment |
 
-This downloads about 7 GB (108 ENCODE tracks, 104 RNA-seq tables, 1 GTF, 96 UW fraction bigWigs, and the 3.4 GB xenodo archive).
+This downloads about 3.6 GB (108 ENCODE tracks, 104 RNA-seq tables, 1 GTF and 96 UW fraction bigWigs).
 
 To run the notebook on the pipeline outputs use:
 

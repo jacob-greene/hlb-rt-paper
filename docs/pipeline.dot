@@ -8,17 +8,14 @@ digraph pipeline {
   gtf  [label="GENCODE v44 lift37 GTF\n(EBI FTP)"];
   rt   [label="108 ENCODE RT tracks\nwavelet-smoothed, hg19"];
   rna  [label="104 ENCODE RNA-seq\ngene quantifications"];
-  zen  [label="Drug-treatment Repli-seq\nZenodo 10.5281/zenodo.19093559"];
   uw   [label="96 UW fraction signals\n(UCSC ENCODE archive)"];
 
   node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333"];
   GENESETS     [label="GENESETS\nprotein-coding + 66 RD histone genes"];
-  GENE_RT      [label="GENE_RT\nRT score per gene, TSS ± 5 kb\n(ENCODE and drug tracks)"];
+  GENE_RT      [label="GENE_RT\nRT score per gene, TSS ± 5 kb"];
   RNASEQ_TOP5  [label="RNASEQ_TOP5\ntop 5% expressed genes"];
-  EXTRACT_DRUG [label="EXTRACT_DRUG\n24 fraction bigWigs"];
-  WAVELET_DRUG [label="WAVELET_DRUG\nweighted average + J7 wavelet"];
   ASSEMBLE     [label="ASSEMBLE\nnotebook inputs"];
-  NOTEBOOK     [label="NOTEBOOK\nanalysis.ipynb, sections 1-5", style="rounded,filled,bold", fillcolor="#fdf0e6", color="#d35400"];
+  NOTEBOOK     [label="NOTEBOOK\nanalysis.ipynb, sections 1-2", style="rounded,filled,bold", fillcolor="#fdf0e6", color="#d35400"];
 
   node [shape=box, style="rounded,dashed", color="#888888", fontcolor="#555555"];
   REPROCESS_UW [label="REPROCESS_UW (QC)\nrebuild 16 UW tracks"];
@@ -31,7 +28,6 @@ digraph pipeline {
   gtf -> GENESETS;
   rt  -> GENE_RT;  GENESETS -> GENE_RT;
   rna -> RNASEQ_TOP5; GENESETS -> RNASEQ_TOP5;
-  zen -> EXTRACT_DRUG -> WAVELET_DRUG -> GENE_RT;
   GENE_RT -> ASSEMBLE; RNASEQ_TOP5 -> ASSEMBLE; GENESETS -> ASSEMBLE;
   ASSEMBLE -> NOTEBOOK -> figs;
   uw -> REPROCESS_UW -> QC_TRACKS; rt -> QC_TRACKS [style=dashed];

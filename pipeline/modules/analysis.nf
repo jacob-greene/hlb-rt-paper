@@ -63,18 +63,15 @@ process ASSEMBLE {
     path sheet
     path histones
     path top5
-    val drug_specs       // [condition, gene_rt parquet] pairs, in condition order
-    path drug_rt
     path encode_rt
 
     output:
     path 'notebook_inputs', emit: inputs
 
     script:
-    def drug = drug_specs.collect { c, f -> "'${c}=${f.name}'" }.join(' ')
     """
     ${params.python} ${projectDir}/../scripts/assemble_inputs.py ${sheet} ${histones} ${top5} notebook_inputs \\
-        --encode ${encode_rt} --drug ${drug}
+        --encode ${encode_rt}
     """
 }
 
@@ -97,44 +94,6 @@ process NOTEBOOK {
     RT_DATA=\$PWD/${inputs} RT_FIGDIR=\$PWD/figures ${params.python} -m nbconvert --to notebook --execute \
         --ExecutePreprocessor.kernel_name=hlb-rt \
         ${projectDir}/../analysis.ipynb --output-dir . --output analysis.executed.ipynb
-    """
-}
-
-// ---- Drug-treatment Repli-seq (Zenodo 10.5281/zenodo.19093559) ----
-
-process EXTRACT_DRUG {
-    label 'small'
-    storeDir "${params.cache_dir}/drug_fractions"
-
-    input:
-    path archive
-    path sheet
-
-    output:
-    path '*.bw'
-
-    script:
-    """
-    tail -n +2 ${sheet} | cut -d, -f5 > members.txt
-    unzip -q -j ${archive} \$(cat members.txt)
-    tail -n +2 ${sheet} | awk -F, '{print \$6"  "\$4}' | md5sum -c --quiet -
-    """
-}
-
-process WAVELET_DRUG {
-    tag "${condition}"
-    label 'small'
-    publishDir "${params.outdir}/drug/tracks", mode: 'copy'
-
-    input:
-    tuple val(condition), val(name), path(fractions, stageAs: 'frac?/*')   // G1b S1 S2 S3 S4 G2, in order
-
-    output:
-    tuple val(condition), path("${name}_rt_J7.bw")
-
-    script:
-    """
-    ${params.python} ${projectDir}/../scripts/wavelet_rt.py ${name}_rt_J7.bw ${fractions.join(' ')}
     """
 }
 

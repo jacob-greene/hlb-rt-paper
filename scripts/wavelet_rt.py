@@ -7,9 +7,8 @@ Port of 15_wavelet_smooth.py of the original analysis:
   4. Daubechies-4 wavelet smoothing at level 7 (J7, about 128 kb), details set to zero.
 Higher values = earlier replication. The output is on a 0-1 scale (the ENCODE track is 0-100).
 
-The pipeline uses it twice:
-  - drug-treatment tracks (Zenodo 10.5281/zenodo.19093559): input of the notebook, sections 3-5;
-  - QC: rebuild of the 16 ENCODE UW tracks from their fraction signals (not used by the notebook).
+The pipeline uses it for QC only: rebuild of the 16 ENCODE UW tracks from their fraction signals
+(not used by the notebook).
 
 Usage: wavelet_rt.py <out.bw> <G1b.bw> <S1.bw> <S2.bw> <S3.bw> <S4.bw> <G2.bw>
 """
