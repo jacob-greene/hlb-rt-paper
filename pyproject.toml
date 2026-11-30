@@ -13,6 +13,7 @@ dependencies = [
     "nbconvert>=7.17.2",
     "ipykernel>=7.4.0",
     "pywavelets>=1.10.0",
+    "scipy==1.16.3",
 ]
 
 [tool.uv]
