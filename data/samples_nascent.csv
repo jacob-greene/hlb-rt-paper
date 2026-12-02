@@ -1,0 +1,5 @@
+run,time_point,title,md5sum,url
+SRR5097999,T1,HeLa_S-phase-T1_EtU_labeled,882fff7f790bc0fd3e7a1b297ad254ac,https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR509/009/SRR5097999/SRR5097999.fastq.gz
+SRR5098000,T2,HeLa_S-phase-T2_EtU_labeled,c195f07dd380ec3c2884045de51ac2d9,https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR509/000/SRR5098000/SRR5098000.fastq.gz
+SRR5098001,T3,HeLa_S-phase-T3_EtU_labeled,cdef8a24590606169b72441e360ed071,https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR509/001/SRR5098001/SRR5098001.fastq.gz
+SRR5098005,async,HeLa_S-phase_Unsynchronized_EtU_labeled,e71603649165705ba85f1d2662c2b19c,https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR509/005/SRR5098005/SRR5098005.fastq.gz

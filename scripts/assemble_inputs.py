@@ -4,9 +4,10 @@ Layout of <outdir>/ (the same relative paths as the original analysis):
   aggregated/per_file_rtscore.parquet  one row per (ENCODE track x gene) with an RT score
   genesets/histones.parquet            replication-dependent histone genes
   rnaseq/top5_per_cell.parquet         top-5% expressed protein-coding genes per label
+  nascent/                             HeLa RT + nascent EU-RNA tables (nascent_rt_eu.py; with --nascent)
 
 Usage: assemble_inputs.py <sheet.csv> <histones.parquet> <top5.parquet> <outdir>
-           --encode <gene_rt.parquet> ...
+           --encode <gene_rt.parquet> ... [--nascent <dir>]
 """
 import argparse
 import shutil
@@ -21,6 +22,7 @@ ap.add_argument("histones")
 ap.add_argument("top5")
 ap.add_argument("outdir")
 ap.add_argument("--encode", nargs="+", required=True)
+ap.add_argument("--nascent")
 a = ap.parse_args()
 out = Path(a.outdir)
 for sub in ("aggregated", "genesets", "rnaseq"):
@@ -37,4 +39,6 @@ rt.to_parquet(out / "aggregated/per_file_rtscore.parquet", index=False)
 
 shutil.copy(a.histones, out / "genesets/histones.parquet")
 shutil.copy(a.top5, out / "rnaseq/top5_per_cell.parquet")
+if a.nascent:
+    shutil.copytree(a.nascent, out / "nascent")
 print(f"{rt.file_accession.nunique()} tracks, {rt.cell_line.nunique()} labels, {len(rt)} rows -> {out}")

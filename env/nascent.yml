@@ -1,0 +1,10 @@
+# Tools for the nascent EU-RNA steps (colour-space SOLiD reads). Bowtie 1.1.2 is the last
+# bioconda bowtie with colour-space (-C) support.
+name: hlb-rt-nascent
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bowtie=1.1.2
+  - samtools=1.9
+  - subread=2.0.3

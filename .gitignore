@@ -1,4 +1,5 @@
 .venv/
+.nascent-env/
 __pycache__/
 results/
 cache/

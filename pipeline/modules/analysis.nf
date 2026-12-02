@@ -64,6 +64,7 @@ process ASSEMBLE {
     path histones
     path top5
     path encode_rt
+    path nascent       // nascent_rt_eu.py tables, or [] without the nascent steps
 
     output:
     path 'notebook_inputs', emit: inputs
@@ -71,7 +72,7 @@ process ASSEMBLE {
     script:
     """
     ${params.python} ${projectDir}/../scripts/assemble_inputs.py ${sheet} ${histones} ${top5} notebook_inputs \\
-        --encode ${encode_rt}
+        --encode ${encode_rt} ${nascent ? "--nascent ${nascent}" : ''}
     """
 }
 

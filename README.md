@@ -4,6 +4,10 @@ We show that unlike the most highly expressed genes, the replication-dependent (
 
 ![Results](figures/section1_histone_vs_coding.png)
 
+In HeLa cells, nascent EU-RNA from the HIST1 and HIST2 histone genes peaks earlier in S phase than that of genes matched for nascent RNA level and replication timing:
+
+![HeLa replication timing and nascent RNA timing](figures/section3_hela_rt_eu_hist12.png)
+
 ## Analysis pipeline
 
 All data is publicly available, mostly at [www.encodeproject.org](https://www.encodeproject.org)
@@ -12,10 +16,11 @@ All data is publicly available, mostly at [www.encodeproject.org](https://www.en
 
 ## Run
 
-Requirements: [Nextflow](https://www.nextflow.io) ≥ 24.10, [uv](https://docs.astral.sh/uv/), `curl`, `unzip` and internet access.
+Requirements: [Nextflow](https://www.nextflow.io) ≥ 24.10, [uv](https://docs.astral.sh/uv/), [micromamba](https://mamba.readthedocs.io) (or conda), `curl`, `unzip` and internet access.
 
 ```bash
 uv sync                                   # pinned Python environment in .venv
+micromamba create -p .nascent-env -f env/nascent.yml   # bowtie 1.1.2, samtools, featureCounts
 mkdir run && cd run
 nextflow run ../pipeline/main.nf -profile local
 ```
@@ -49,8 +54,13 @@ Set `slurm_options` in the params file:
 | `--cell_lines` | `all` | Comma-separated ENCODE labels, for a quick test |
 | `--qc` | `true` | Run the UW track QC |
 | `--python` | `../.venv/bin/python` | Python of the uv environment |
+| `--nascent` | `true` | Run the nascent EU-RNA steps and section 3 |
+| `--nascent_env` | `../.nascent-env` | Conda environment from `env/nascent.yml` |
+| `--nascent_reads` | `0` (all) | Align only the first N reads per run, for a quick test (use a separate `--cache_dir`) |
 
-This downloads about 3.6 GB (108 ENCODE tracks, 104 RNA-seq tables, 1 GTF and 96 UW fraction bigWigs).
+This downloads about 3.6 GB (108 ENCODE tracks, 104 RNA-seq tables, 1 GTF and 96 UW fraction bigWigs), plus 19 GB for the nascent EU-RNA steps (4 GSE92250 runs and the hg19 genome).
+
+The nascent EU-RNA steps are slow. The colour-space Bowtie index takes about 3 h, and each alignment takes up to 16 h on 8 CPUs. The index and the BAMs are kept in `--cache_dir`, so later runs reuse them.
 
 To run the notebook on the pipeline outputs use:
 
