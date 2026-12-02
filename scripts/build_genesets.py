@@ -122,7 +122,7 @@ def main():
     # H2AZ1/2, CENPA, H3-3, H3-5, H2AB1/2/3 (variant), H2AJ, H1-0, H1-7,
     # H1-8, H1-10 — somatic-tissue / replacement / testis variants).
     rd_pattern = re.compile(
-        r"^(HIST[1-4]H[1234][A-Z]?\d*[A-Z]?|"            # legacy HIST1H4A etc.
+        r"^(HIST[1-4]H[1234][A-Z]{0,2}\d*[A-Z]?|"         # legacy HIST1H4B, HIST2H2AA3
         r"H1[-_]?[1-6]|"                                    # H1-1..H1-6 (rep-dep)
         r"H2A[CB]\d+|H2BC\d+|H2BU\d+|"                      # H2AC, H2BC, H2BU
         r"H3C\d+|H4C\d+|"                                    # H3C, H4C
