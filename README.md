@@ -29,7 +29,7 @@ The pipeline downloads all inputs, then runs the analysis notebook.
 
 ## Analysis
 
-[`analysis.ipynb`](analysis.ipynb) generates plots. To open the notebook interactively, set `RT_DATA=run/results/notebook_inputs`.
+See [`analysis.ipynb`](analysis.ipynb). To open the notebook interactively, set `RT_DATA=run/results/notebook_inputs`.
 
 ## Run options
 
