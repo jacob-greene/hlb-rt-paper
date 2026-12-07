@@ -1,5 +1,5 @@
 """HeLa replication timing and nascent EU-RNA timing at the RD histone loci: the tables that
-analysis.ipynb (section 3) plots.
+analysis.ipynb (sections 3 and 4) plots.
 
 RT: the HeLa-S3 ENCODE track on the Figure 1 scale (gene_rt.to_rt: genome-wide percentile of
 10 kb bins; 0 = early, 1 = late). Nascent timing: nascent_timing.py (0 = early, 1 = late).
@@ -25,6 +25,8 @@ Outputs (<outdir>/):
   genes.csv       every gene with a TSS in a window: RD histone gene of that locus, or other
   matched.csv     every TPM+RT matched pair (all RD genes)
   stats.csv       per locus: n and median of RD and matched genes, gap and P
+  hela_genes.csv  every scored gene (genome-wide): TPM per S-phase library, nascent timing, RT,
+                  rd (RD histone gene) and pool (in the control pool); full precision, for section 4
 
 Usage: nascent_rt_eu.py <all_coding.parquet> <histones.parquet> <rt.bigWig> <nascent_timing.csv>
                         <outdir> [--loci HIST1,HIST2]
@@ -160,6 +162,9 @@ def main():
     pd.concat(sel)[["locus", "group", "gene_name", "gene_id", "chrom", "tss", "strand", "timing", "tpm", "rt"]].to_csv(
         out / "genes.csv", index=False, float_format="%.5g")
     m.to_csv(out / "matched.csv", index=False, float_format="%.5g")
+    d.assign(pool=~d.rd & ~d.gene_name.isin(RI_VARIANTS))[
+        ["gene_name", "gene_id", "histone_cluster", "chrom", "tss", "tpm_T1", "tpm_T2", "tpm_T3", "timing", "tpm", "rt",
+         "rd", "pool"]].to_csv(out / "hela_genes.csv", index=False)
     stats = pd.DataFrame(stats)
     stats.to_csv(out / "stats.csv", index=False, float_format="%.5g")
     print(stats.to_string(index=False, float_format="%.3g"))

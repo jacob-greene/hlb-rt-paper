@@ -87,7 +87,7 @@ process NASCENT_TIMING {
 }
 
 // HeLa RT and nascent timing at the histone loci, with the TPM+RT matched controls and the
-// permutation test: the tables of analysis.ipynb section 3.
+// permutation test, plus the genome-wide gene table: the tables of analysis.ipynb sections 3 and 4.
 process NASCENT_TABLES {
     label 'medium'
     publishDir "${params.outdir}", mode: 'copy'

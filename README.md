@@ -50,7 +50,7 @@ Set `slurm_options` in the params file:
 | `--cell_lines` | `all` | Comma-separated ENCODE labels, for a quick test |
 | `--qc` | `true` | Run the UW track QC |
 | `--python` | `../.venv/bin/python` | Python of the uv environment |
-| `--nascent` | `true` | Run the nascent EU-RNA steps and section 3 |
+| `--nascent` | `true` | Run the nascent EU-RNA steps and sections 3 and 4 |
 | `--nascent_env` | `../.nascent-env` | Conda environment from `env/nascent.yml` |
 | `--nascent_reads` | `0` (all) | Align only the first N reads per run, for a quick test (use a separate `--cache_dir`) |
 

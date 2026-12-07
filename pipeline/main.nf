@@ -38,7 +38,7 @@ workflow {
     GENE_RT(FETCH_BW.out, GENESETS.out.coding.first())   // value channel: reused for every track
     def encode_rt = GENE_RT.out.map { it[1] }.collect()
 
-    // Nascent EU-RNA timing (HeLa) and the section 3 tables
+    // Nascent EU-RNA timing (HeLa) and the section 3 and 4 tables
     def nascent = Channel.value([])
     if (params.nascent) {
         def nasc_sheet = file(params.samples_nascent)

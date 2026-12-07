@@ -71,7 +71,7 @@ Panels: all RD histone genes (n = 59), HIST1 (n = 45) and HIST2 (n = 11).
 Bold line: median with a 95% bootstrap confidence interval (2,000 resamples); dashed line: median of all expressed non-histone genes (n = 13,230).
 P: two-sided Wilcoxon signed-rank test on the TPM, early vs mid and mid vs late.
 
-*Source:* `scripts/hela_histone_nascent_fraction.py`. Values and tests: `figures/hela_histone_nascent_fraction_values.csv`, `figures/hela_histone_nascent_fraction_summary.csv`, `figures/hela_histone_nascent_fraction_stats.csv`.
+*Source:* `analysis.ipynb`, section 4a (gene table `hela_genes.csv` from `scripts/nascent_rt_eu.py`). Values and tests: `figures/hela_histone_nascent_fraction_values.csv`, `figures/hela_histone_nascent_fraction_summary.csv`, `figures/hela_histone_nascent_fraction_stats.csv`.
 
 ### Figure 6. Nascent RNA timing of RD histone genes against matched genes in HeLa cells
 
@@ -83,7 +83,7 @@ Controls are matched on TPM, on HeLa-S3 RT, or on both (nearest neighbour on per
 P: two-sided Mann-Whitney U test against each control group (P = 9.9 × 10⁻²⁴, 1.6 × 10⁻¹⁷ and 7.5 × 10⁻²²).
 RD genes are clustered in the genome, so a gene-level P overstates the evidence.
 
-*Source:* `scripts/hela_matched_boxplots.py`. Values and tests: `figures/hela_matched_transcription_timing_values.csv`, `figures/hela_matched_transcription_timing_stats.csv`.
+*Source:* `analysis.ipynb`, section 4b (gene table `hela_genes.csv` from `scripts/nascent_rt_eu.py`). Values and tests: `figures/hela_matched_transcription_timing_values.csv`, `figures/hela_matched_transcription_timing_stats.csv`.
 
 ### Figure 7. HeLa RT of RD histone genes against matched genes
 
@@ -95,7 +95,7 @@ Controls are matched on TPM, on nascent transcription timing, or on both, as in 
 P: two-sided Mann-Whitney U test against each control group (P = 5.1 × 10⁻²⁵, 9.3 × 10⁻¹² and 1.2 × 10⁻¹⁶).
 RD genes are clustered in the genome, so a gene-level P overstates the evidence.
 
-*Source:* `scripts/hela_matched_boxplots.py`. Values and tests: `figures/hela_matched_replication_timing_values.csv`, `figures/hela_matched_replication_timing_stats.csv`.
+*Source:* `analysis.ipynb`, section 4c (gene table `hela_genes.csv` from `scripts/nascent_rt_eu.py`). Values and tests: `figures/hela_matched_replication_timing_values.csv`, `figures/hela_matched_replication_timing_stats.csv`.
 
 ## Supplementary figures
 
