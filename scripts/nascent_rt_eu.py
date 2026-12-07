@@ -4,7 +4,8 @@ analysis.ipynb (section 3) plots.
 RT: the HeLa-S3 ENCODE track on the Figure 1 scale (gene_rt.to_rt: genome-wide percentile of
 10 kb bins; 0 = early, 1 = late). Nascent timing: nascent_timing.py (0 = early, 1 = late).
 Genes: protein-coding genes with a nascent timing value and a total EU-RNA TPM > 0
-(total TPM = mean TPM over the early, mid and late S-phase libraries).
+(total TPM = mean TPM over the early, mid and late S-phase libraries; MT-* genes excluded,
+see nascent_timing.py).
 
 TPM+RT matched controls: for each RD histone gene, the K nearest non-RD genes genome-wide with
 |d log10 total TPM| <= 0.1 and |d RT| <= 0.1 (Euclidean distance in caliper units; drawn with

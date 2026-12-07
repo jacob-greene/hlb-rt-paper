@@ -5,7 +5,10 @@ per run, the samtools idxstats file of each run (for the library size, printed o
 sample sheet (run -> time point T1, T2, T3 or async). Each run is scaled to transcripts per
 million (TPM): reads / gene-body length (the featureCounts "Length" column: the full span from
 gene start to gene end, exons + introns, as nascent EU-RNA reads cover introns), divided by the
-sum of that ratio over all rows of the table (every protein-coding gene body), times 10^6.
+sum of that ratio over all protein-coding gene bodies except the 13 mitochondrial genes (MT-*),
+times 10^6. The MT-* genes are removed from the denominator and from the output: in these
+libraries they hold 24-52% of the summed ratio, with a 2-fold change between libraries, so with
+them in the denominator the TPM of every nuclear gene would change with the mitochondrial share.
 With E, M, L = TPM in early (T1), mid (T2) and late (T3) S phase:
 
     timing = (M / 2 + L) / (E + M + L)        0 = all signal in early S, 1 = all in late S
@@ -31,6 +34,9 @@ def main():
     runs = dict(pd.read_csv(a.sheet)[["run", "time_point"]].values)
     fc = pd.read_csv(a.counts, sep="\t", comment="#")
     fc = fc.rename(columns={c: runs[r] for c in fc.columns for r in runs if r in c})
+    mt = fc.Geneid.str.split("|", n=1).str[1].str.startswith("MT-")
+    print(f"removed {mt.sum()} mitochondrial (MT-*) genes")
+    fc = fc[~mt].reset_index(drop=True)
     out = fc[["Geneid", "Length"]].rename(columns={"Geneid": "gene_id", "Length": "length"})
     lib = {}
     for run, tp in runs.items():

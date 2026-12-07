@@ -3,7 +3,8 @@ EU-RNA in the early (E), mid (M) and late (L) S-phase libraries.
 
 Genes: built as in hela_matched_boxplots.py (protein-coding genes with a nascent timing value
 (>= 20 EU reads), a total EU-RNA TPM > 0 and an RT value). E, M, L = gene-body TPM in each
-phase library; fraction = E / (E + M + L), and so on.
+phase library (MT-* genes excluded from the TPM denominator, see nascent_timing.py);
+fraction = E / (E + M + L), and so on.
 Panels: all RD histone genes, the HIST1 cluster, the HIST2 cluster. One thin line per gene;
 bold line = median with a 95 % bootstrap CI (2,000 resamples, seed 0). Dashed line = median
 fraction of all expressed non-histone genes (the control pool of hela_matched_boxplots.py).

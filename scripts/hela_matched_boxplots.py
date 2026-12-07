@@ -3,7 +3,7 @@ for replication timing.
 
 Genes: built as in nascent_rt_eu.py: protein-coding genes with a nascent timing value (>= 20 EU
 reads), a total EU-RNA TPM > 0 and an RT value. TPM = mean EU-RNA TPM over the early, mid and
-late S-phase libraries (TPM: reads per gene-body length, see nascent_timing.py).
+late S-phase libraries (TPM: reads per gene-body length, MT-* genes excluded; see nascent_timing.py).
 Scales: transcription timing (nascent_timing.py) and RT (HeLa-S3 ENCODE track on the Figure 1
 scale: genome-wide percentile of 10 kb bins) both run from 0 = early to 1 = late.
 
