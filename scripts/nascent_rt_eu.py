@@ -36,6 +36,7 @@ import numpy as np
 import pandas as pd
 import pyBigWig
 
+import rd_histones
 from gene_rt import HOUSEKEEPING, LATE_REF, genome_bins, to_rt, tss_signal
 
 RD_CLUSTERS = ["HIST1", "HIST2", "HIST3", "HIST4"]
@@ -126,7 +127,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     genes = pd.read_parquet(a.coding)
-    h = pd.read_parquet(a.histones)[["gene_id", "histone_cluster"]]
+    h = pd.read_parquet(a.histones)
+    rd_histones.check(h)
+    h = h[["gene_id", "histone_cluster"]]
     genes = genes.merge(h, on="gene_id", how="left")
     genes["rd"] = genes.histone_cluster.isin(RD_CLUSTERS)
     rts = RTScale(pyBigWig.open(a.rt_track), genes)
