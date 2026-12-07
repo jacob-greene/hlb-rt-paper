@@ -27,25 +27,6 @@ nextflow run ../pipeline/main.nf -profile local
 
 The pipeline downloads all inputs, then runs the analysis notebook.
 
-## Analysis
-
-See [`analysis.ipynb`](analysis.ipynb). To open the notebook interactively, set `RT_DATA=run/results/notebook_inputs`.
-
-## Histone gene list
-
-[`data/rd_histone_genes.tsv`](data/rd_histone_genes.tsv) holds the 67 replication-dependent (RD) histone genes used in every figure: 52 in HIST1, 11 in HIST2, 3 in HIST3 and 1 in HIST4.
-
-| Column | Content |
-|---|---|
-| `gene_id` | Ensembl gene ID, without version |
-| `gencode_symbol` | Symbol in GENCODE v44 lifted to GRCh37, as shown in the figures |
-| `hgnc_symbol` | Current HGNC symbol |
-| `legacy_symbol` | HGNC symbol before 2020 (`HIST1H2AA` etc.): GENCODE v19 name of the same gene ID, or of the overlapping v19 gene of the same strand and histone type |
-| `cluster` | Histone cluster: HIST1 (chr6), HIST2 (chr1), HIST3 (chr1), HIST4 (chr12) |
-| `chrom`, `start`, `end`, `strand`, `tss` | hg19 gene coordinates from GENCODE v44 lifted to GRCh37 (1-based start) |
-
-`scripts/build_genesets.py` makes the list from the annotation (symbol pattern and cluster window) and stops if the result differs from this file. Every script that reads the histone gene set, and the notebook, checks it against this file (`scripts/rd_histones.py`). HeLa figures show the 59 RD genes with a nascent timing value (at least 20 reads); section 3 shows the 45 HIST1 and 11 HIST2 genes of these.
-
 ## Run options
 
 On a Slurm cluster, run Nextflow itself inside a batch job and use the `slurm` profile with a params file:
