@@ -17,8 +17,12 @@ from pathlib import Path
 
 import pandas as pd
 
+import rd_histones
+
 sheet, tsv_dir, coding, histones, out = sys.argv[1:6]
-rd_ids = set(pd.read_parquet(histones).gene_id_unversioned)
+h = pd.read_parquet(histones)
+rd_histones.check(h)
+rd_ids = set(h.gene_id_unversioned)
 pc_ids = set(pd.read_parquet(coding).gene_id_unversioned) - rd_ids
 s = pd.read_csv(sheet)
 # The pipeline can run on a subset of cell lines: keep the files that were fetched.

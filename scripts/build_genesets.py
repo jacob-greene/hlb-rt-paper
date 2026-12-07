@@ -3,6 +3,7 @@
 Input: GENCODE v44 basic annotation lifted to GRCh37 (gencode.v44lift37.basic.annotation.gtf.gz).
 Output (in OUTDIR): all_coding.parquet (one row per protein-coding gene; gene-record span, TSS = its 5' end),
 histones.parquet (replication-dependent histone genes in the four clusters HIST1-HIST4).
+The histone set must equal the committed list data/rd_histone_genes.tsv (rd_histones.check).
 Coordinates are kept exactly as in the GTF (1-based start), as in the original analysis.
 Usage: build_genesets.py <gtf.gz> <outdir>
 """
@@ -13,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+import rd_histones
 
 GTF = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
@@ -163,6 +166,7 @@ def main():
     pc["histone_cluster"] = np.where(pc["is_histone"], pc["histone_cluster"], "")
 
     histones = pc[pc["is_histone"]].copy()
+    rd_histones.check(histones)
     histones.to_parquet(OUT / "histones.parquet", index=False)
     histones.to_csv(OUT / "histones.csv", index=False)
     print(f"  histones (rep-dep): {len(histones)}")

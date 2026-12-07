@@ -37,6 +37,7 @@ import pandas as pd  # noqa: E402
 import pyBigWig  # noqa: E402
 import seaborn as sns  # noqa: E402
 
+import rd_histones  # noqa: E402
 from nascent_rt_eu import RD_CLUSTERS, RI_VARIANTS, RTScale  # noqa: E402
 
 K, SEED = 3, 0
@@ -61,7 +62,9 @@ PAL = ["#d65f5f", "#bdbdbd", "#969696", "#737373"]
 
 def table(coding, histones, rt_track, nascent):
     genes = pd.read_parquet(coding)
-    h = pd.read_parquet(histones)[["gene_id", "histone_cluster"]]
+    h = pd.read_parquet(histones)
+    rd_histones.check(h)
+    h = h[["gene_id", "histone_cluster"]]
     genes = genes.merge(h, on="gene_id", how="left")
     genes["rd"] = genes.histone_cluster.isin(RD_CLUSTERS)
     rts = RTScale(pyBigWig.open(rt_track), genes)
