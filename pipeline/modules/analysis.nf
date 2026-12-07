@@ -45,13 +45,14 @@ process RNASEQ_TOP5 {
     path sheet
     path tsvs
     path coding
+    path histones
 
     output:
     path 'rnaseq_top5.parquet'
 
     script:
     """
-    ${params.python} ${projectDir}/../scripts/rnaseq_top5.py ${sheet} . ${coding} rnaseq_top5.parquet
+    ${params.python} ${projectDir}/../scripts/rnaseq_top5.py ${sheet} . ${coding} ${histones} rnaseq_top5.parquet
     """
 }
 

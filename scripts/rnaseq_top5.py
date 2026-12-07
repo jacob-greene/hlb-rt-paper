@@ -2,18 +2,24 @@
 
 Per cell line: TPM is averaged over all its gene-quantification files (one per
 replicate), per unversioned Ensembl gene ID. The table is restricted to the
-protein-coding genes of all_coding.parquet. A gene is "top 5%" if its mean TPM
-is at or above the 95th percentile of that cell line's protein-coding genes.
+protein-coding genes of all_coding.parquet, without the replication-dependent
+(RD) histone genes of histones.parquet. A gene is "top 5%" if its mean TPM is at
+or above the 95th percentile of that cell line's non-RD protein-coding genes.
+The RD genes are left out because most of their mRNAs have no poly(A) tail:
+they rank high in total (rRNA-depleted) RNA-seq and low in poly(A) RNA-seq, so
+with them the set would depend on the library type. The output keeps the
+library type (rna_assay) of each cell line.
 
-Usage: rnaseq_top5.py <samples_rnaseq.csv> <tsv_dir> <all_coding.parquet> <out.parquet>
+Usage: rnaseq_top5.py <samples_rnaseq.csv> <tsv_dir> <all_coding.parquet> <histones.parquet> <out.parquet>
 """
 import sys
 from pathlib import Path
 
 import pandas as pd
 
-sheet, tsv_dir, coding, out = sys.argv[1:5]
-pc_ids = set(pd.read_parquet(coding).gene_id_unversioned)
+sheet, tsv_dir, coding, histones, out = sys.argv[1:6]
+rd_ids = set(pd.read_parquet(histones).gene_id_unversioned)
+pc_ids = set(pd.read_parquet(coding).gene_id_unversioned) - rd_ids
 s = pd.read_csv(sheet)
 # The pipeline can run on a subset of cell lines: keep the files that were fetched.
 s = s[[(Path(tsv_dir) / f"{a}.tsv").exists() for a in s.file_accession]]
@@ -31,7 +37,8 @@ for cell, sub in s.groupby("cell_line", sort=False):
     avg = e.groupby("gene_id_unversioned").tpm.mean().reset_index()
     avg = avg[avg.gene_id_unversioned.isin(pc_ids)].copy()
     avg = avg[avg.tpm >= avg.tpm.quantile(0.95)]
-    rows.append(avg.assign(cell_line=cell))
-top5 = pd.concat(rows, ignore_index=True)[["cell_line", "gene_id_unversioned", "tpm"]]
+    assert sub.rna_assay.nunique() == 1, f"{cell}: more than one RNA-seq assay"
+    rows.append(avg.assign(cell_line=cell, rna_assay=sub.rna_assay.iloc[0]))
+top5 = pd.concat(rows, ignore_index=True)[["cell_line", "rna_assay", "gene_id_unversioned", "tpm"]]
 top5.to_parquet(out, index=False)
 print(f"top-5% rows: {len(top5)}; cell lines: {top5.cell_line.nunique()}")

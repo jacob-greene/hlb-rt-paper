@@ -3,7 +3,7 @@
 Layout of <outdir>/ (the same relative paths as the original analysis):
   aggregated/per_file_rtscore.parquet  one row per (ENCODE track x gene) with an RT score
   genesets/histones.parquet            replication-dependent histone genes
-  rnaseq/top5_per_cell.parquet         top-5% expressed protein-coding genes per label
+  rnaseq/top5_per_cell.parquet         top-5% expressed non-RD protein-coding genes per label
   nascent/                             HeLa RT + nascent EU-RNA tables (nascent_rt_eu.py; with --nascent)
 
 Usage: assemble_inputs.py <sheet.csv> <histones.parquet> <top5.parquet> <outdir>

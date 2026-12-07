@@ -4,7 +4,7 @@
 // ENCODE wavelet-smoothed RT bigWigs (108 tracks, 50 cell-line labels)
 // Every RT track -> per-gene RT score (TSS +/- 5 kb)
 // ENCODE RNA-seq gene quantifications (104 files, 24 labels)
-//   -> top 5% expressed protein-coding genes per label
+//   -> top 5% expressed protein-coding genes per label, RD histone genes excluded
 // HeLa nascent EU-RNA (GSE92250, early/mid/late S phase; 4 SOLiD runs)
 //   -> colour-space alignment -> gene counts -> per-gene S-phase timing score
 //   -> HeLa RT + nascent timing at the histone loci, TPM+RT matched controls
@@ -32,7 +32,7 @@ workflow {
     def rna_rows = subset(rna_sheet.splitCsv(header: true), 'cell_line', params.cell_lines)
     FETCH_RNA(Channel.fromList(rna_rows).map { r ->
         [r.file_accession, 'rnaseq', r.url, r.md5sum, "${r.file_accession}.tsv"] })
-    RNASEQ_TOP5(rna_sheet, FETCH_RNA.out.map { it[1] }.collect(), GENESETS.out.coding)
+    RNASEQ_TOP5(rna_sheet, FETCH_RNA.out.map { it[1] }.collect(), GENESETS.out.coding, GENESETS.out.histones)
 
     // One per-gene RT score for every ENCODE track
     GENE_RT(FETCH_BW.out, GENESETS.out.coding.first())   // value channel: reused for every track
