@@ -13,7 +13,7 @@ digraph pipeline {
   hg19 [label="hg19 genome + rDNA\n(iGenomes, U13369)"];
 
   node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333"];
-  GENESETS     [label="GENESETS\nprotein-coding + 66 RD histone genes"];
+  GENESETS     [label="GENESETS\nprotein-coding + 67 RD histone genes"];
   GENE_RT      [label="GENE_RT\nRT score per gene, TSS ± 5 kb"];
   RNASEQ_TOP5  [label="RNASEQ_TOP5\ntop 5% expressed genes"];
   NASCENT_INDEX  [label="NASCENT_INDEX\ncolour-space Bowtie index"];
