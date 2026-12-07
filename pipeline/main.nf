@@ -58,7 +58,7 @@ workflow {
                                  NASCENT_TIMING.out.timing)
     }
 
-    ASSEMBLE(hg19_sheet, GENESETS.out.histones, RNASEQ_TOP5.out, encode_rt, nascent)
+    ASSEMBLE(hg19_sheet, GENESETS.out.histones, RNASEQ_TOP5.out.tpm, RNASEQ_TOP5.out.cpm, encode_rt, nascent)
     NOTEBOOK(ASSEMBLE.out.inputs)   // analysis.ipynb, sections 1-3
 
     // QC (not used by the notebook): rebuild each UW Repli-seq track from its six fraction signals
