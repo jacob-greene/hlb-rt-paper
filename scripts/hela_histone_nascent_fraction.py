@@ -2,12 +2,12 @@
 EU-RNA in the early (E), mid (M) and late (L) S-phase libraries.
 
 Genes: built as in hela_matched_boxplots.py (protein-coding genes with a nascent timing value
-(>= 20 EU reads), a total EU-RNA CPM > 0 and an RT value). E, M, L = gene-body CPM in each
+(>= 20 EU reads), a total EU-RNA TPM > 0 and an RT value). E, M, L = gene-body TPM in each
 phase library; fraction = E / (E + M + L), and so on.
 Panels: all RD histone genes, the HIST1 cluster, the HIST2 cluster. One thin line per gene;
 bold line = median with a 95 % bootstrap CI (2,000 resamples, seed 0). Dashed line = median
 fraction of all expressed non-histone genes (the control pool of hela_matched_boxplots.py).
-Test: two-sided Wilcoxon signed-rank test on the CPM, E vs M and M vs L (zero differences
+Test: two-sided Wilcoxon signed-rank test on the TPM, E vs M and M vs L (zero differences
 dropped; exact distribution for n <= 50 without ties, else normal approximation with tie
 correction and no continuity correction). Gene-level: RD genes are clustered, so P overstates
 the evidence.
@@ -91,7 +91,7 @@ def plot(d, grp, summ, st, path):
             sp.set_linewidth(0.8)
             sp.set_color("black")
     axs[0].set_ylim(0, 1)
-    axs[0].set_ylabel("Fraction of gene's E + M + L CPM")
+    axs[0].set_ylabel("Fraction of gene's E + M + L TPM")
     h = [plt.Line2D([], [], color=COL[c], lw=1) for c in ("HIST1", "HIST2", "HIST3")]
     h += axs[0].get_legend_handles_labels()[0]
     lab = ["HIST1 gene", "HIST2 gene", "HIST3 / HIST4 gene"] + axs[0].get_legend_handles_labels()[1]
@@ -112,7 +112,7 @@ def main():
     out = Path(a.outdir)
     out.mkdir(parents=True, exist_ok=True)
     d = table(a.coding, a.histones, a.rt_track, a.nascent)
-    d = d.rename(columns={"cpm_T1": "E", "cpm_T2": "M", "cpm_T3": "L"})
+    d = d.rename(columns={"tpm_T1": "E", "tpm_T2": "M", "tpm_T3": "L"})
     s = d[list(PHASES)].sum(axis=1)
     for p in PHASES:
         d["f" + p] = d[p] / s

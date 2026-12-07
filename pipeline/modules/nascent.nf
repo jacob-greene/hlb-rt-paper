@@ -86,7 +86,7 @@ process NASCENT_TIMING {
     """
 }
 
-// HeLa RT and nascent timing at the histone loci, with the CPM+RT matched controls and the
+// HeLa RT and nascent timing at the histone loci, with the TPM+RT matched controls and the
 // permutation test: the tables of analysis.ipynb section 3.
 process NASCENT_TABLES {
     label 'medium'

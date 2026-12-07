@@ -2,8 +2,8 @@
 for replication timing.
 
 Genes: built as in nascent_rt_eu.py: protein-coding genes with a nascent timing value (>= 20 EU
-reads), a total EU-RNA CPM > 0 and an RT value. CPM = mean EU-RNA CPM over the early, mid and
-late S-phase libraries (gene body, not per kb).
+reads), a total EU-RNA TPM > 0 and an RT value. TPM = mean EU-RNA TPM over the early, mid and
+late S-phase libraries (TPM: reads per gene-body length, see nascent_timing.py).
 Scales: transcription timing (nascent_timing.py) and RT (HeLa-S3 ENCODE track on the Figure 1
 scale: genome-wide percentile of 10 kb bins) both run from 0 = early to 1 = late.
 
@@ -11,8 +11,8 @@ Matching: nearest neighbour WITHOUT replacement on percentile ranks (over all sc
 Euclidean distance when matched on two variables). K rounds; in each round the RD genes take
 their nearest unused control in a seeded random order. Pool = non-RD protein-coding genes minus
 the replication-independent histone variant genes.
-  Transcription timing plot: CPM-, RT- and CPM + RT-matched controls.
-  Replication timing plot:   CPM-, transcription timing (TT)- and CPM + TT-matched controls.
+  Transcription timing plot: TPM-, RT- and TPM + RT-matched controls.
+  Replication timing plot:   TPM-, transcription timing (TT)- and TPM + TT-matched controls.
 
 Test: two-sided Mann-Whitney U test, RD genes vs each control group (normal approximation with
 tie and continuity correction). Gene-level: RD genes are clustered, so P overstates the evidence.
@@ -45,16 +45,16 @@ PLOTS = {
     "hela_matched_transcription_timing": dict(
         y="timing", title="HeLa transcription timing", width=6,
         ylabel="Nascent EU-RNA transcription timing\n(0=early, 1=late)",
-        groups={"cpm": ["r_cpm"], "rt": ["r_rt"], "cpm_rt": ["r_cpm", "r_rt"]},
-        labels={"cpm": "CPM-matched", "rt": "RT-matched", "cpm_rt": "CPM + RT\nmatched"},
-        cols=["group", "gene_name", "rd_gene", "distance", "timing", "cpm", "rt", "r_cpm", "r_rt"]),
+        groups={"tpm": ["r_tpm"], "rt": ["r_rt"], "tpm_rt": ["r_tpm", "r_rt"]},
+        labels={"tpm": "TPM-matched", "rt": "RT-matched", "tpm_rt": "TPM + RT\nmatched"},
+        cols=["group", "gene_name", "rd_gene", "distance", "timing", "tpm", "rt", "r_tpm", "r_rt"]),
     "hela_matched_replication_timing": dict(
         y="rt", title="HeLa replication timing",
         ylabel="HeLa-S3 replication timing\n(0=early, 1=late)",
-        groups={"cpm": ["r_cpm"], "tt": ["r_tt"], "cpm_tt": ["r_cpm", "r_tt"]},
-        labels={"cpm": "CPM-matched", "tt": "Transcription\ntiming-\nmatched", "cpm_tt": "CPM +\ntranscription\ntiming-matched"},
+        groups={"tpm": ["r_tpm"], "tt": ["r_tt"], "tpm_tt": ["r_tpm", "r_tt"]},
+        labels={"tpm": "TPM-matched", "tt": "Transcription\ntiming-\nmatched", "tpm_tt": "TPM +\ntranscription\ntiming-matched"},
         width=6.6,
-        cols=["group", "gene_name", "rd_gene", "distance", "rt", "cpm", "timing", "r_cpm", "r_tt"]),
+        cols=["group", "gene_name", "rd_gene", "distance", "rt", "tpm", "timing", "r_tpm", "r_tt"]),
 }
 PAL = ["#d65f5f", "#bdbdbd", "#969696", "#737373"]
 
@@ -68,10 +68,10 @@ def table(coding, histones, rt_track, nascent):
     genes["rt"] = rts(rts.sig)
     nas = pd.read_csv(nascent).drop(columns="gene_id").dropna(subset=["timing"])
     d = genes.merge(nas, on="gene_name").drop_duplicates("gene_name")
-    d["cpm"] = (d.cpm_T1 + d.cpm_T2 + d.cpm_T3) / 3
-    d["log_cpm"] = np.log10(d.cpm.where(d.cpm > 0))
-    d = d.dropna(subset=["log_cpm", "rt"]).reset_index(drop=True)
-    d["r_cpm"] = d.cpm.rank(pct=True)
+    d["tpm"] = (d.tpm_T1 + d.tpm_T2 + d.tpm_T3) / 3
+    d["log_tpm"] = np.log10(d.tpm.where(d.tpm > 0))
+    d = d.dropna(subset=["log_tpm", "rt"]).reset_index(drop=True)
+    d["r_tpm"] = d.tpm.rank(pct=True)
     d["r_rt"] = d.rt.rank(pct=True)
     d["r_tt"] = d.timing.rank(pct=True)
     d["pool"] = ~d.rd & ~d.gene_name.isin(RI_VARIANTS)
@@ -92,7 +92,7 @@ def match(d, cols, k, seed):
             used[j] = True
             rows.append((rd.gene_name.iat[i], pool.index[j], dist[j]))
     m = pd.DataFrame(rows, columns=["rd_gene", "idx", "distance"])
-    return m.join(d[["gene_name", "timing", "cpm", "rt", "r_cpm", "r_rt", "r_tt"]], on="idx").drop(columns="idx")
+    return m.join(d[["gene_name", "timing", "tpm", "rt", "r_tpm", "r_rt", "r_tt"]], on="idx").drop(columns="idx")
 
 
 def mannwhitney(x, y):

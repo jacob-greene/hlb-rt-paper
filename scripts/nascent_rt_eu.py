@@ -3,11 +3,11 @@ analysis.ipynb (section 3) plots.
 
 RT: the HeLa-S3 ENCODE track on the Figure 1 scale (gene_rt.to_rt: genome-wide percentile of
 10 kb bins; 0 = early, 1 = late). Nascent timing: nascent_timing.py (0 = early, 1 = late).
-Genes: protein-coding genes with a nascent timing value and a total EU-RNA CPM > 0
-(total CPM = mean CPM over the early, mid and late S-phase libraries).
+Genes: protein-coding genes with a nascent timing value and a total EU-RNA TPM > 0
+(total TPM = mean TPM over the early, mid and late S-phase libraries).
 
-CPM+RT matched controls: for each RD histone gene, the K nearest non-RD genes genome-wide with
-|d log10 total CPM| <= 0.1 and |d RT| <= 0.1 (Euclidean distance in caliper units; drawn with
+TPM+RT matched controls: for each RD histone gene, the K nearest non-RD genes genome-wide with
+|d log10 total TPM| <= 0.1 and |d RT| <= 0.1 (Euclidean distance in caliper units; drawn with
 replacement; replication-independent histone variant genes are left out of the pool).
 
 Test (gene-level): two-sided matched-set permutation test. Each RD gene and its k controls form
@@ -22,7 +22,7 @@ Outputs (<outdir>/):
   windows.csv     locus window and cluster extent
   rt_profile.csv  HeLa RT along each window (400 bins)
   genes.csv       every gene with a TSS in a window: RD histone gene of that locus, or other
-  matched.csv     every CPM+RT matched pair (all RD genes)
+  matched.csv     every TPM+RT matched pair (all RD genes)
   stats.csv       per locus: n and median of RD and matched genes, gap and P
 
 Usage: nascent_rt_eu.py <all_coding.parquet> <histones.parquet> <rt.bigWig> <nascent_timing.csv>
@@ -41,7 +41,7 @@ RD_CLUSTERS = ["HIST1", "HIST2", "HIST3", "HIST4"]
 RI_VARIANTS = ["H3-3A", "H3-3B", "H2AX", "H2AZ1", "H2AZ2"]
 REF_WINDOW = {"HIST1": (23_000_000, 33_000_000)}
 WIDTH = 10_000_000
-CALIPER = {"log_cpm": 0.1, "rt": 0.1}
+CALIPER = {"log_tpm": 0.1, "rt": 0.1}
 K = 5
 N_PERM = 20_000
 MIN_RD = 3
@@ -93,7 +93,7 @@ def match(d):
         for j, dd in zip(ok[np.argsort(dist)[:K]], np.sort(dist)[:K]):
             c = pool.iloc[j]
             rows.append(dict(rd_gene=r.gene_name, cluster=r.histone_cluster, rd_timing=r.timing,
-                             gene_name=c.gene_name, timing=c.timing, distance=dd, log_cpm=c.log_cpm, rt=c.rt))
+                             gene_name=c.gene_name, timing=c.timing, distance=dd, log_tpm=c.log_tpm, rt=c.rt))
     return pd.DataFrame(rows)
 
 
@@ -132,9 +132,9 @@ def main():
     genes["rt"] = rts(rts.sig)
     nascent = pd.read_csv(a.nascent).drop(columns="gene_id").dropna(subset=["timing"])
     d = genes.merge(nascent, on="gene_name").drop_duplicates("gene_name")
-    d["cpm"] = (d.cpm_T1 + d.cpm_T2 + d.cpm_T3) / 3
-    d["log_cpm"] = np.log10(d.cpm.where(d.cpm > 0))
-    d = d.dropna(subset=["log_cpm", "rt"])
+    d["tpm"] = (d.tpm_T1 + d.tpm_T2 + d.tpm_T3) / 3
+    d["log_tpm"] = np.log10(d.tpm.where(d.tpm > 0))
+    d = d.dropna(subset=["log_tpm", "rt"])
     m = match(d)
     win = windows(genes).loc[a.loci.split(",")]
 
@@ -153,7 +153,7 @@ def main():
 
     win.to_csv(out / "windows.csv")
     pd.concat(prof).to_csv(out / "rt_profile.csv", index=False, float_format="%.5g")
-    pd.concat(sel)[["locus", "group", "gene_name", "gene_id", "chrom", "tss", "strand", "timing", "cpm", "rt"]].to_csv(
+    pd.concat(sel)[["locus", "group", "gene_name", "gene_id", "chrom", "tss", "strand", "timing", "tpm", "rt"]].to_csv(
         out / "genes.csv", index=False, float_format="%.5g")
     m.to_csv(out / "matched.csv", index=False, float_format="%.5g")
     stats = pd.DataFrame(stats)

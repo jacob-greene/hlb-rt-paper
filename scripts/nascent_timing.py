@@ -1,9 +1,12 @@
 """Per-gene S-phase timing score from HeLa EU (EtU) nascent RNA (GSE92250).
 
 Input: a featureCounts table over protein-coding gene bodies (exons + introns) with one column
-per run, the samtools idxstats file of each run (to remove rDNA reads from the library size),
-and the sample sheet (run -> time point T1, T2, T3 or async). Each run is scaled to counts per
-million unique non-rDNA reads (CPM). With E, M, L = CPM in early (T1), mid (T2) and late (T3) S phase:
+per run, the samtools idxstats file of each run (for the library size, printed only), and the
+sample sheet (run -> time point T1, T2, T3 or async). Each run is scaled to transcripts per
+million (TPM): reads / gene-body length (the featureCounts "Length" column: the full span from
+gene start to gene end, exons + introns, as nascent EU-RNA reads cover introns), divided by the
+sum of that ratio over all rows of the table (every protein-coding gene body), times 10^6.
+With E, M, L = TPM in early (T1), mid (T2) and late (T3) S phase:
 
     timing = (M / 2 + L) / (E + M + L)        0 = all signal in early S, 1 = all in late S
 
@@ -35,8 +38,9 @@ def main():
                          names=["chrom", "len", "mapped", "unmapped"])
         lib[tp] = st.loc[st.chrom != RDNA, "mapped"].sum()
         out[f"reads_{tp}"] = fc[tp]
-        out[f"cpm_{tp}"] = fc[tp] / lib[tp] * 1e6
-    e, m, l = out.cpm_T1, out.cpm_T2, out.cpm_T3
+        rpk = fc[tp] / fc.Length
+        out[f"tpm_{tp}"] = rpk / rpk.sum() * 1e6
+    e, m, l = out.tpm_T1, out.tpm_T2, out.tpm_T3
     tot = e + m + l
     out["timing"] = np.where((out.reads_T1 + out.reads_T2 + out.reads_T3) >= a.min_reads,
                              (m / 2 + l) / tot.where(tot > 0), np.nan)
