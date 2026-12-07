@@ -1,3 +1,3 @@
-rd_set,group,n_cell_lines,n_rd_genes_median,n_group_genes_median,median_rd,median_group,n_lines_rd_later,p_wilcoxon,n_lines_q05,n_lines_q05_rd_later,n_lines_q05_rd_earlier,max_q
-rd_histone,all_coding,24,65,19810,0.6187045542944132,0.227013248784606,24,1.1920928955078125e-07,24,24,0,1.3621022156750029e-05
-rd_histone,top5_expr,24,65,958,0.6187045542944132,0.13878066126441027,24,1.1920928955078125e-07,24,24,0,5.31102335211658e-19
+rd_set,group,n_cell_lines,median_rd,median_group,n_lines_rd_later,p_wilcoxon
+rd_histone,all_coding,24,0.6187045542944132,0.227013248784606,24,1.1920928955078125e-07
+rd_histone,top5_expr,24,0.6187045542944132,0.13878066126441027,24,1.1920928955078125e-07
