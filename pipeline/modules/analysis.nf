@@ -47,8 +47,7 @@ process RNASEQ_TOP5 {
     path coding
 
     output:
-    path 'rnaseq_top5.parquet',     emit: tpm
-    path 'rnaseq_top5_cpm.parquet', emit: cpm
+    path 'rnaseq_top5.parquet'
 
     script:
     """
@@ -64,7 +63,6 @@ process ASSEMBLE {
     path sheet
     path histones
     path top5
-    path top5_cpm
     path encode_rt
     path nascent       // nascent_rt_eu.py tables, or [] without the nascent steps
 
@@ -74,7 +72,7 @@ process ASSEMBLE {
     script:
     """
     ${params.python} ${projectDir}/../scripts/assemble_inputs.py ${sheet} ${histones} ${top5} notebook_inputs \\
-        --top5_cpm ${top5_cpm} --encode ${encode_rt} ${nascent ? "--nascent ${nascent}" : ''}
+        --encode ${encode_rt} ${nascent ? "--nascent ${nascent}" : ''}
     """
 }
 
