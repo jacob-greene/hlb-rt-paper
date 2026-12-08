@@ -1,13 +1,5 @@
 # Figure legends
 
-Draft legends for every unique figure that the analysis writes.
-Figure numbers are provisional.
-RT (replication timing) runs from 0 (earliest) to 1 (latest).
-RD histone genes are the 67 replication-dependent histone genes in `data/rd_histone_genes.tsv`.
-Boxes show the median and the interquartile range (IQR).
-Whiskers extend to 1.5 × IQR.
-No P value is corrected for multiple testing.
-
 ## Main figures
 
 ### Figure 1. RD histone genes replicate late in ENCODE cell lines
@@ -15,7 +7,7 @@ No P value is corrected for multiple testing.
 ![RD histone genes against protein-coding genes](figures/section1_histone_vs_coding.png)
 
 **RD histone genes replicate later than other protein-coding genes.**
-Each point is the median RT of a gene set in one cell line (n = 24 cell lines with ENCODE RNA-seq).
+Each point is the median replication timing of a gene set in one cell line (n = 24 cell lines with ENCODE RNA-seq).
 Gene sets are all protein-coding genes (grey), the top 5% expressed protein-coding genes of that cell line by RNA-seq TPM (blue), and the 67 RD histone genes (red).
 Grey lines join the values of one cell line.
 Comparison against the RD histone genes uses a two-sided Wilcoxon signed-rank test, paired by cell line, showing they replicate later in 24 of 24 lines against both sets.
