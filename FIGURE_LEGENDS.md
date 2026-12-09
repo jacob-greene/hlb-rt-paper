@@ -32,31 +32,32 @@ The lower dotted line is the median over cell lines of the median RT of all prot
 ![HeLa RT and nascent EU-RNA timing at HIST1 and HIST2](figures/section3_hela_rt_eu_hist12.png)
 
 **RD histone genes are transcribed earlier in S phase than matched genes in HeLa cells.**
-(A, C) HeLa-S3 replication timing (left axis) at the major (HIST1) and minor (HIST2) histone clusters show as a black line over the chromosome.
+(A, C) HeLa-S3 replication timing (left axis) at the major (HIST1) and minor (HIST2) histone clusters is shown as a black line over the chromosome.
 Points show the nascent RNA timing of each gene (right axis) for the RD histone (red) and other protein-coding genes (grey).
-(B, D) Nascent timing of the RD histone genes and of up to 5 expression- and replication timing-matched control genes each compared using a two-sided matched-set permutation test.
+(B, D) Nascent timing of the RD histone genes and of their control genes: up to 5 per RD gene, within 0.1 log10 TPM and 0.1 replication timing (with replacement; each control shown once). Only RD genes with at least one control enter the two-sided matched-set permutation test (HIST1, 22 of 45; HIST2, 10 of 11).
 
 ## Figure 5. Nascent RNA of RD histone genes across S phase in HeLa cells
 
 ![Fraction of nascent RNA in early, mid and late S phase](figures/hela_histone_nascent_fraction.png)
 
 **Most nascent RNA from RD histone genes is made in early S phase.**
-Each thin line is one RD histone gene with its expression in each S-phase timepoints shown as a fraction of the total (early + mid + late).
-(A-C) all RD histone genes (n = 59), HIST1 (n = 45) and HIST2 (n = 11). S-phase timepoints are compared using the two-sided Wilcoxon signed-rank test on the TPM for early vs mid and mid vs late.
-The median expression is shown as a bold line with a 95% confidence interval. The median of all other expressed genes (n = 13,230) is shown as a dashed line.
+Each thin line is one RD histone gene, with its expression at each S-phase time point shown as a fraction of the total (early + mid + late).
+(A-C) all RD histone genes with a nascent RNA timing score (n = 59 of 67), HIST1 (n = 45) and HIST2 (n = 11). S-phase time points are compared using the two-sided Wilcoxon signed-rank test on the TPM for early vs mid and mid vs late.
+The median fraction is shown as a bold line with a 95% bootstrap confidence interval. The median of the control-pool genes (all other scored protein-coding genes except 5 replication-independent histone variants; n = 13,230) is shown as a dashed line.
 
 ## Figure 6. Nascent RNA timing of RD histone genes against matched genes in HeLa cells
 
 ![Transcription timing against matched genes](figures/hela_matched_transcription_timing.png)
 
 **RD histone genes are transcribed earlier than genes matched with similar expression or replication timing.**
-Nascent RNA timing of 59 RD histone genes and of 3 matched controls per gene.
+Nascent RNA timing of the 59 RD histone genes with a nascent RNA timing score and of 3 matched controls per gene (177 per control group).
 Controls are matched on TPM, on HeLa-S3 replication timing, or on both (nearest neighbour on percentile ranks, without replacement) and compared using the two-sided Mann-Whitney U test.
+This matching differs from Figure 4 (up to 5 controls inside calipers, with replacement).
 
 ## Figure 7. HeLa RT of RD histone genes against matched genes
 
 ![Replication timing against matched genes](figures/hela_matched_replication_timing.png)
 
 **RD histone genes replicate near mid S phase, later than genes matched for expression or transcription timing.**
-HeLa-S3 replication timing of 59 RD histone genes and of 3 matched controls per gene.
-Controls are matched on TPM, on nascent transcription timing and compared using the two-sided Mann-Whitney U test.
+HeLa-S3 replication timing of the 59 RD histone genes with a nascent RNA timing score and of 3 matched controls per gene (177 per control group).
+Controls are matched on TPM, on nascent transcription timing, or on both (nearest neighbour on percentile ranks, without replacement) and compared using the two-sided Mann-Whitney U test.
