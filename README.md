@@ -6,7 +6,7 @@ We show that unlike the most highly expressed genes, the replication-dependent (
 
 In HeLa cells, nascent EU-RNA from the HIST1 and HIST2 histone genes peaks earlier in S phase than that of genes matched for nascent RNA level and replication timing:
 
-![HeLa replication timing and nascent RNA timing](figures/section3_hela_rt_eu_hist12.png)
+![HeLa replication timing and nascent RNA timing](figures/section2_hela_rt_eu_hist12.png)
 
 ## Analysis pipeline
 
@@ -25,7 +25,7 @@ mkdir run && cd run
 nextflow run ../pipeline/main.nf -profile local
 ```
 
-The pipeline downloads all inputs, then runs the analysis notebook. Notebook section 1 makes figures 1 and 2, section 3 makes figure 4, and section 4 makes figures 5-7 (see `FIGURE_LEGENDS.md`).
+The pipeline downloads all inputs, then runs the analysis notebook. Notebook section 1 makes figures 1 and 2, section 2 makes figure 3, and section 3 makes figures 4-6 (see `FIGURE_LEGENDS.md`).
 
 ## Run options
 
@@ -50,7 +50,7 @@ Set `slurm_options` in the params file:
 | `--cell_lines` | `all` | Comma-separated ENCODE labels, for a quick test |
 | `--qc` | `true` | Run the UW track QC |
 | `--python` | `../.venv/bin/python` | Python of the uv environment |
-| `--nascent` | `true` | Run the nascent EU-RNA steps and sections 3 and 4 |
+| `--nascent` | `true` | Run the nascent EU-RNA steps and sections 2 and 3 |
 | `--nascent_env` | `../.nascent-env` | Conda environment from `env/nascent.yml` |
 | `--nascent_reads` | `0` (all) | Align only the first N reads per run, for a quick test (use a separate `--cache_dir`) |
 

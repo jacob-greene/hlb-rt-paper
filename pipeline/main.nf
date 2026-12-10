@@ -8,7 +8,7 @@
 // HeLa nascent EU-RNA (GSE92250, early/mid/late S phase; 4 SOLiD runs)
 //   -> colour-space alignment -> gene counts -> per-gene S-phase timing score
 //   -> HeLa RT + nascent timing at the histone loci, TPM+RT matched controls
-// All -> notebook inputs -> analysis.ipynb (sections 1, 3 and 4) -> figures.
+// All -> notebook inputs -> analysis.ipynb (sections 1-3) -> figures.
 nextflow.enable.dsl = 2
 
 include { FETCH as FETCH_REF; FETCH as FETCH_BW; FETCH as FETCH_RNA; FETCH as FETCH_UW; FETCH as FETCH_NASCENT } from './modules/fetch'
@@ -38,7 +38,7 @@ workflow {
     GENE_RT(FETCH_BW.out, GENESETS.out.coding.first())   // value channel: reused for every track
     def encode_rt = GENE_RT.out.map { it[1] }.collect()
 
-    // Nascent EU-RNA timing (HeLa) and the section 3 and 4 tables
+    // Nascent EU-RNA timing (HeLa) and the section 2 and 3 tables
     def nascent = Channel.value([])
     if (params.nascent) {
         def nasc_sheet = file(params.samples_nascent)
@@ -59,7 +59,7 @@ workflow {
     }
 
     ASSEMBLE(hg19_sheet, GENESETS.out.histones, RNASEQ_TOP5.out, encode_rt, nascent)
-    NOTEBOOK(ASSEMBLE.out.inputs)   // analysis.ipynb, sections 1, 3 and 4
+    NOTEBOOK(ASSEMBLE.out.inputs)   // analysis.ipynb, sections 1-3
 
     // QC (not used by the notebook): rebuild each UW Repli-seq track from its six fraction signals
     // (UCSC ENCODE archive) and compare it with the released ENCODE track.

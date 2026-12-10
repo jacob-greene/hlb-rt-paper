@@ -21,7 +21,7 @@ digraph pipeline {
   NASCENT_TIMING [label="NASCENT_TIMING\nfeatureCounts, S-phase timing per gene"];
   NASCENT_TABLES [label="NASCENT_TABLES\nHeLa-S3 RT + nascent timing at\nHIST1/HIST2, matched controls"];
   ASSEMBLE     [label="ASSEMBLE\nnotebook inputs"];
-  NOTEBOOK     [label="NOTEBOOK\nanalysis.ipynb, sections 1, 3 and 4", style="rounded,filled,bold", fillcolor="#fdf0e6", color="#d35400"];
+  NOTEBOOK     [label="NOTEBOOK\nanalysis.ipynb, sections 1-3", style="rounded,filled,bold", fillcolor="#fdf0e6", color="#d35400"];
 
   node [shape=box, style="rounded,dashed", color="#888888", fontcolor="#555555"];
   REPROCESS_UW [label="REPROCESS_UW (QC)\nrebuild 16 UW tracks"];

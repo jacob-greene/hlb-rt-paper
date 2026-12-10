@@ -1,5 +1,5 @@
 """HeLa replication timing and nascent EU-RNA timing at the RD histone loci: the tables that
-analysis.ipynb (sections 3 and 4) plots.
+analysis.ipynb (sections 2 and 3) plots.
 
 RT: the HeLa-S3 ENCODE track on the Figure 1 scale (gene_rt.to_rt: genome-wide percentile of
 10 kb bins; 0 = early, 1 = late). Nascent timing: nascent_timing.py (0 = early, 1 = late).
@@ -11,7 +11,7 @@ TPM+RT matched controls: each RD histone gene gets K = 3 control genes genome-wi
 replacement, by Euclidean distance on the percentile ranks of total TPM and RT among all scored
 genes. In each of K rounds the RD genes, in a seeded random order, each take their nearest unused
 control. Pool: non-RD genes minus the replication-independent histone variant genes. This is the
-TPM + RT control group of analysis.ipynb section 4 (match_no_replacement), so both use one set.
+TPM + RT control group of analysis.ipynb section 3 (match_no_replacement), so both use one set.
 
 Test (gene-level): two-sided matched-set permutation test. Each RD gene and its K controls form
 one set. Statistic: mean over sets of (RD timing - mean control timing). Null: in each set the RD
@@ -28,7 +28,7 @@ Outputs (<outdir>/):
   matched.csv     every TPM+RT matched pair (all RD genes)
   stats.csv       per locus: n and median of RD and matched genes, gap and P
   hela_genes.csv  every scored gene (genome-wide): TPM per S-phase library, nascent timing, RT,
-                  rd (RD histone gene) and pool (in the control pool); full precision, for section 4
+                  rd (RD histone gene) and pool (in the control pool); full precision, for section 3
 
 Usage: nascent_rt_eu.py <all_coding.parquet> <histones.parquet> <rt.bigWig> <nascent_timing.csv>
                         <outdir> [--loci HIST1,HIST2]

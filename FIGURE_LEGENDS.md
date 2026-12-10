@@ -18,16 +18,16 @@ Comparison against the RD histone genes uses a two-sided Wilcoxon signed-rank te
 Data and tests as in Figure 1 (n = 24 cell lines), with the RD histone genes split by cluster: HIST1 (major cluster, 52 genes), HIST2 (minor cluster, 11 genes), HIST3 (3 genes) and HIST4 (1 gene).
 Shown above each cluster are the Wilcoxon P-values against all protein-coding genes (PC) and against the top 5% expressed genes.
 
-## Figure 4. HeLa RT and nascent RNA timing at HIST1 and HIST2
+## Figure 3. HeLa RT and nascent RNA timing at HIST1 and HIST2
 
-![HeLa RT and nascent EU-RNA timing at HIST1 and HIST2](figures/section3_hela_rt_eu_hist12.png)
+![HeLa RT and nascent EU-RNA timing at HIST1 and HIST2](figures/section2_hela_rt_eu_hist12.png)
 
 **RD histone genes are transcribed earlier in S phase than matched genes in HeLa cells.**
 (A, C) HeLa-S3 replication timing (left axis) at the major (HIST1) and minor (HIST2) histone clusters is shown as a black line over the chromosome.
 Points show the nascent RNA timing of each gene (right axis) for the RD histone (red) and other protein-coding genes (grey).
-(B, D) Nascent timing of the RD histone genes and of their control genes: 3 per RD gene, matched on TPM and HeLa-S3 replication timing (nearest neighbour on percentile ranks, without replacement; HIST1, 45 RD genes and 135 controls; HIST2, 11 and 33). These are the controls matched on both TPM and RT in Figure 6. RD genes and controls are compared using the two-sided matched-set permutation test (20,000 draws).
+(B, D) Nascent timing of the RD histone genes and of their control genes: 3 per RD gene, matched on TPM and HeLa-S3 replication timing (nearest neighbour on percentile ranks, without replacement; HIST1, 45 RD genes and 135 controls; HIST2, 11 and 33). These are the controls matched on both TPM and RT in Figure 5. RD genes and controls are compared using the two-sided matched-set permutation test (20,000 draws).
 
-## Figure 5. Nascent RNA of RD histone genes across S phase in HeLa cells
+## Figure 4. Nascent RNA of RD histone genes across S phase in HeLa cells
 
 ![Fraction of nascent RNA in early, mid and late S phase](figures/hela_histone_nascent_fraction.png)
 
@@ -36,7 +36,7 @@ Each thin line is one RD histone gene, with its expression at each S-phase time 
 (A-C) all RD histone genes with a nascent RNA timing score (n = 59 of 67), HIST1 (n = 45) and HIST2 (n = 11). S-phase time points are compared using the two-sided Wilcoxon signed-rank test on the TPM for early vs mid and mid vs late.
 The median fraction is shown as a bold line with a 95% bootstrap confidence interval. The median of the control-pool genes (all other scored protein-coding genes except 5 replication-independent histone variants; n = 13,230) is shown as a dashed line.
 
-## Figure 6. Nascent RNA timing of RD histone genes against matched genes in HeLa cells
+## Figure 5. Nascent RNA timing of RD histone genes against matched genes in HeLa cells
 
 ![Transcription timing against matched genes](figures/hela_matched_transcription_timing.png)
 
@@ -44,7 +44,7 @@ The median fraction is shown as a bold line with a 95% bootstrap confidence inte
 Nascent RNA timing of the 59 RD histone genes with a nascent RNA timing score and of 3 matched controls per gene (177 per control group).
 Controls are matched on TPM, on HeLa-S3 replication timing, or on both (nearest neighbour on percentile ranks, without replacement) and compared using the two-sided Mann-Whitney U test.
 
-## Figure 7. HeLa RT of RD histone genes against matched genes
+## Figure 6. HeLa RT of RD histone genes against matched genes
 
 ![Replication timing against matched genes](figures/hela_matched_replication_timing.png)
 
