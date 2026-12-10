@@ -10,8 +10,9 @@ see nascent_timing.py).
 TPM+RT matched controls: each RD histone gene gets K = 3 control genes genome-wide, without
 replacement, by Euclidean distance on the percentile ranks of total TPM and RT among the control
 pool genes (RD genes placed on that scale). In each of K rounds the RD genes, in a seeded random
-order, each take their nearest unused control. Pool: non-RD genes minus the replication-independent histone variant genes. This is the
-TPM + RT control group of analysis.ipynb section 3 (match_no_replacement), so both use one set.
+order, each take their nearest unused control. Pool: non-RD genes minus the other histone genes
+of the clusters (all_coding.parquet column other_histone) and the replication-independent histone
+variant genes. This is the TPM + RT control group of analysis.ipynb section 3 (match_no_replacement), so both use one set.
 
 Test (gene-level): two-sided Mann-Whitney U test of the nascent timing of the RD genes of a locus
 against their matched controls (normal approximation with tie and continuity correction), as in
@@ -96,7 +97,7 @@ def pool_rank(v, pool):
 def match(d, seed=0):
     """K controls per RD gene, nearest on percentile ranks among the control pool, without replacement
     (K rounds; in each round the RD genes take their nearest unused control in a seeded random order)."""
-    pool = d[~d.rd & ~d.gene_name.isin(RI_VARIANTS)]
+    pool = d[d.pool]
     r = pd.DataFrame({c: pool_rank(d[c].to_numpy(), pool[c].to_numpy()) for c in MATCH_ON}, index=d.index)
     rd = d[d.rd]
     P, R = r.loc[pool.index].to_numpy(), r.loc[rd.index].to_numpy()
@@ -145,6 +146,7 @@ def main():
     h = h[["gene_id", "histone_cluster"]]
     genes = genes.merge(h, on="gene_id", how="left")
     genes["rd"] = genes.histone_cluster.isin(RD_CLUSTERS)
+    genes["pool"] = ~genes.rd & ~genes.other_histone & ~genes.gene_name.isin(RI_VARIANTS)
     rts = RTScale(pyBigWig.open(a.rt_track), genes)
     genes["rt"] = rts(rts.sig)
     nascent = pd.read_csv(a.nascent).drop(columns="gene_id").dropna(subset=["timing"])
@@ -173,7 +175,7 @@ def main():
     pd.concat(sel)[["locus", "group", "gene_name", "gene_id", "chrom", "tss", "strand", "timing", "tpm", "rt"]].to_csv(
         out / "genes.csv", index=False, float_format="%.5g")
     m.to_csv(out / "matched.csv", index=False, float_format="%.5g")
-    d.assign(pool=~d.rd & ~d.gene_name.isin(RI_VARIANTS))[
+    d[
         ["gene_name", "gene_id", "histone_cluster", "chrom", "tss", "tpm_T1", "tpm_T2", "tpm_T3", "timing", "tpm", "rt",
          "rd", "pool"]].to_csv(out / "hela_genes.csv", index=False)
     stats = pd.DataFrame(stats)

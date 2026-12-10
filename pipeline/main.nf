@@ -22,7 +22,7 @@ def subset(rows, key, wanted) {
 workflow {
     def gtf_name = params.gencode_url.tokenize('/').last()
     FETCH_REF(Channel.of([gtf_name.tokenize('.')[1], 'ref', params.gencode_url, params.gencode_md5, gtf_name]))
-    GENESETS(FETCH_REF.out)
+    GENESETS(FETCH_REF.out, file(params.rd_histones))
 
     def hg19_sheet = file(params.samples_hg19)
     def bw_rows = subset(hg19_sheet.splitCsv(header: true), 'cell_line', params.cell_lines)

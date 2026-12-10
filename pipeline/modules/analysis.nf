@@ -7,6 +7,7 @@ process GENESETS {
 
     input:
     tuple val(id), path(gtf)
+    path rd_list       // data/rd_histone_genes.bed, read by scripts/rd_histones.py (input for -resume)
 
     output:
     path 'genesets/all_coding.parquet', emit: coding

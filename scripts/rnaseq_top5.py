@@ -3,8 +3,9 @@
 Per cell line: TPM is averaged over all its gene-quantification files (one per
 replicate), per unversioned Ensembl gene ID. The table is restricted to the
 protein-coding genes of all_coding.parquet, without the replication-dependent
-(RD) histone genes of histones.parquet. A gene is "top 5%" if its mean TPM is at
-or above the 95th percentile of that cell line's non-RD protein-coding genes.
+(RD) histone genes of histones.parquet and the other histone genes of the clusters
+(all_coding.parquet column other_histone). A gene is "top 5%" if its mean TPM is at
+or above the 95th percentile of that cell line's protein-coding genes without the histone genes.
 The RD genes are left out because most of their mRNAs have no poly(A) tail:
 they rank high in total (rRNA-depleted) RNA-seq and low in poly(A) RNA-seq, so
 with them the set would depend on the library type. The output keeps the
@@ -23,7 +24,8 @@ sheet, tsv_dir, coding, histones, out = sys.argv[1:6]
 h = pd.read_parquet(histones)
 rd_histones.check(h)
 rd_ids = set(h.gene_id_unversioned)
-pc_ids = set(pd.read_parquet(coding).gene_id_unversioned) - rd_ids
+pc = pd.read_parquet(coding)
+pc_ids = set(pc.gene_id_unversioned[~pc.other_histone]) - rd_ids
 s = pd.read_csv(sheet)
 # The pipeline can run on a subset of cell lines: keep the files that were fetched.
 s = s[[(Path(tsv_dir) / f"{a}.tsv").exists() for a in s.file_accession]]
