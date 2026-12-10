@@ -1,8 +1,8 @@
-// Nascent EU-RNA steps (GSE92250, HeLa EtU-labelled RNA in early, mid and late S phase; SOLiD
-// colour-space reads). Tools come from the conda environment in env/nascent.yml (params.nascent_env);
+// Nascent EU-RNA steps (GSE92250, HeLa EtU-labeled RNA in early, mid and late S phase; SOLiD
+// color-space reads). Tools come from the conda environment in env/nascent.yml (params.nascent_env);
 // Python steps use params.python as in analysis.nf.
 
-// Colour-space Bowtie index of hg19 + the human rDNA repeat (U13369). Built once (storeDir).
+// Color-space Bowtie index of hg19 + the human rDNA repeat (U13369). Built once (storeDir).
 process NASCENT_INDEX {
     label 'index'
     storeDir "${params.cache_dir}/nascent_index"
@@ -23,7 +23,7 @@ process NASCENT_INDEX {
     """
 }
 
-// One run: trim params.nascent_trim colours from the 3' end, keep unique hits only (-m 1).
+// One run: trim params.nascent_trim colors from the 3' end, keep unique hits only (-m 1).
 // The BAMs are kept in the cache (storeDir): the alignment takes up to 16 h per run.
 // params.nascent_reads > 0 aligns only the first N reads (a quick test; use another --cache_dir).
 process NASCENT_ALIGN {

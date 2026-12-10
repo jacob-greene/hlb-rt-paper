@@ -18,7 +18,7 @@ against their matched controls (normal approximation with tie and continuity cor
 analysis.ipynb section 3.
 
 Windows: HIST1 is chr6:23-33 Mb (Meryet-Figuiere et al. 2014, Fig. 3D); the other loci are
-10 Mb centred on the cluster.
+10 Mb centered on the cluster.
 
 Outputs (<outdir>/):
   windows.csv     locus window and cluster extent

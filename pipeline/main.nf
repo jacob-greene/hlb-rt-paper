@@ -6,7 +6,7 @@
 // ENCODE RNA-seq gene quantifications (104 files, 24 labels)
 //   -> top 5% expressed protein-coding genes per label, RD histone genes excluded
 // HeLa nascent EU-RNA (GSE92250, early/mid/late S phase; 4 SOLiD runs)
-//   -> colour-space alignment -> gene counts -> per-gene S-phase timing score
+//   -> color-space alignment -> gene counts -> per-gene S-phase timing score
 //   -> HeLa RT + nascent timing at the histone loci, TPM+RT matched controls
 // All -> notebook inputs -> analysis.ipynb (sections 1-3) -> figures.
 nextflow.enable.dsl = 2

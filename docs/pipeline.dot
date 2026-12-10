@@ -16,7 +16,7 @@ digraph pipeline {
   GENESETS     [label="GENESETS\nprotein-coding + 67 RD histone genes"];
   GENE_RT      [label="GENE_RT\nRT score per gene, TSS ± 5 kb"];
   RNASEQ_TOP5  [label="RNASEQ_TOP5\ntop 5% expressed genes"];
-  NASCENT_INDEX  [label="NASCENT_INDEX\ncolour-space Bowtie index"];
+  NASCENT_INDEX  [label="NASCENT_INDEX\ncolor-space Bowtie index"];
   NASCENT_ALIGN  [label="NASCENT_ALIGN\nBowtie, unique hits"];
   NASCENT_TIMING [label="NASCENT_TIMING\nfeatureCounts, S-phase timing per gene"];
   NASCENT_TABLES [label="NASCENT_TABLES\nHeLa-S3 RT + nascent timing at\nHIST1/HIST2, matched controls"];

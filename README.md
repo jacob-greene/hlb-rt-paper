@@ -58,7 +58,7 @@ This downloads about 3.6 GB (108 ENCODE tracks, 104 RNA-seq tables, 1 GTF and 96
 
 The figures use the 51 RT tracks of the 24 cell lines with ENCODE RNA-seq. The pipeline also downloads and scores the other 57 RT tracks. Only the UW track QC uses some of them (7 of the 16 UW tracks).
 
-The nascent EU-RNA steps are slow. The colour-space Bowtie index takes about 3 h, and each alignment takes up to 16 h on 8 CPUs. The index and the BAMs are kept in `--cache_dir`, so later runs reuse them.
+The nascent EU-RNA steps are slow. The color-space Bowtie index takes about 3 h, and each alignment takes up to 16 h on 8 CPUs. The index and the BAMs are kept in `--cache_dir`, so later runs reuse them.
 
 To run the notebook on the pipeline outputs use:
 

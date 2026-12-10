@@ -2,7 +2,7 @@
 
 Port of 15_wavelet_smooth.py of the original analysis:
   1. read G1b, S1, S2, S3, S4, G2 signal at 1 kb,
-  2. percentage-normalise the six values at each bin,
+  2. percentage-normalize the six values at each bin,
   3. weighted average with the ENCODE/Thurman weights 0.917, 0.750, 0.583, 0.417, 0.250, 0,
   4. Daubechies-4 wavelet smoothing at level 7 (J7, about 128 kb), details set to zero.
 Higher values = earlier replication. The output is on a 0-1 scale (the ENCODE track is 0-100).
