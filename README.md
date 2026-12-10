@@ -25,7 +25,7 @@ mkdir run && cd run
 nextflow run ../pipeline/main.nf -profile local
 ```
 
-The pipeline downloads all inputs, then runs the analysis notebook.
+The pipeline downloads all inputs, then runs the analysis notebook. Notebook section 1 makes figures 1 and 2, section 3 makes figure 4, and section 4 makes figures 5-7 (see `FIGURE_LEGENDS.md`).
 
 ## Run options
 
@@ -55,6 +55,8 @@ Set `slurm_options` in the params file:
 | `--nascent_reads` | `0` (all) | Align only the first N reads per run, for a quick test (use a separate `--cache_dir`) |
 
 This downloads about 3.6 GB (108 ENCODE tracks, 104 RNA-seq tables, 1 GTF and 96 UW fraction bigWigs), plus 19 GB for the nascent EU-RNA steps (4 GSE92250 runs and the hg19 genome).
+
+The figures use the 51 RT tracks of the 24 cell lines with ENCODE RNA-seq. The pipeline also downloads and scores the other 57 RT tracks. Only the UW track QC uses some of them (7 of the 16 UW tracks).
 
 The nascent EU-RNA steps are slow. The colour-space Bowtie index takes about 3 h, and each alignment takes up to 16 h on 8 CPUs. The index and the BAMs are kept in `--cache_dir`, so later runs reuse them.
 

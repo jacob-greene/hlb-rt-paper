@@ -18,15 +18,6 @@ Comparison against the RD histone genes uses a two-sided Wilcoxon signed-rank te
 Data and tests as in Figure 1 (n = 24 cell lines), with the RD histone genes split by cluster: HIST1 (major cluster, 52 genes), HIST2 (minor cluster, 11 genes), HIST3 (3 genes) and HIST4 (1 gene).
 Shown above each cluster are the Wilcoxon P-values against all protein-coding genes (PC) and against the top 5% expressed genes.
 
-## Figure 3. RT of each RD histone cluster across 50 ENCODE cell lines
-
-![RD histone clusters by cell-line group](figures/section2_histone_clusters.png)
-
-** The major histone cluster (HIST1) replicates late in S-phase.**
-(A) Median RT of the genes of each cluster in each of 50 ENCODE cell lines. Points are cell lines.
-(B) The same values as (A) split by cell-line group: cancer (n = 11), non-cancer (n = 29) and stem (n = 10).
-The lower dotted line is the median over cell lines of the median RT of all protein-coding genes (0.23).
-
 ## Figure 4. HeLa RT and nascent RNA timing at HIST1 and HIST2
 
 ![HeLa RT and nascent EU-RNA timing at HIST1 and HIST2](figures/section3_hela_rt_eu_hist12.png)
