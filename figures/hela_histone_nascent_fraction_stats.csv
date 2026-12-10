@@ -1,4 +1,4 @@
-group,n,median_E,median_M,median_L,n_M_below_E,n_L_below_M,p_E_vs_M,p_M_vs_L
-RD,59,1549,576.7,348.5,50,46,3.909e-08,5.328e-06
-HIST1,45,2933,1745,1030,40,35,2.069e-08,8.086e-05
-HIST2,11,125.2,136.3,66.08,7,10,0.3203,0.001953
+group,n,median_E,median_M,median_L,n_M_below_E,n_L_below_M
+RD,59,1549,576.7,348.5,50,46
+HIST1,45,2933,1745,1030,40,35
+HIST2,11,125.2,136.3,66.08,7,10

@@ -8,15 +8,14 @@ Genes: protein-coding genes with a nascent timing value and a total EU-RNA TPM >
 see nascent_timing.py).
 
 TPM+RT matched controls: each RD histone gene gets K = 3 control genes genome-wide, without
-replacement, by Euclidean distance on the percentile ranks of total TPM and RT among all scored
-genes. In each of K rounds the RD genes, in a seeded random order, each take their nearest unused
-control. Pool: non-RD genes minus the replication-independent histone variant genes. This is the
+replacement, by Euclidean distance on the percentile ranks of total TPM and RT among the control
+pool genes (RD genes placed on that scale). In each of K rounds the RD genes, in a seeded random
+order, each take their nearest unused control. Pool: non-RD genes minus the replication-independent histone variant genes. This is the
 TPM + RT control group of analysis.ipynb section 3 (match_no_replacement), so both use one set.
 
-Test (gene-level): two-sided matched-set permutation test. Each RD gene and its K controls form
-one set. Statistic: mean over sets of (RD timing - mean control timing). Null: in each set the RD
-label goes to one of the K + 1 genes at random (N_PERM draws). When no draw reaches the observed
-value, P is reported as < 1 / N_PERM (p_floor = True).
+Test (gene-level): two-sided Mann-Whitney U test of the nascent timing of the RD genes of a locus
+against their matched controls (normal approximation with tie and continuity correction), as in
+analysis.ipynb section 3.
 
 Windows: HIST1 is chr6:23-33 Mb (Meryet-Figuiere et al. 2014, Fig. 3D); the other loci are
 10 Mb centred on the cluster.
@@ -26,7 +25,7 @@ Outputs (<outdir>/):
   rt_profile.csv  HeLa RT along each window (400 bins)
   genes.csv       every gene with a TSS in a window: RD histone gene of that locus, or other
   matched.csv     every TPM+RT matched pair (all RD genes)
-  stats.csv       per locus: n and median of RD and matched genes, gap and P
+  stats.csv       per locus: n and median of RD and matched genes, and P
   hela_genes.csv  every scored gene (genome-wide): TPM per S-phase library, nascent timing, RT,
                   rd (RD histone gene) and pool (in the control pool); full precision, for section 3
 
@@ -34,6 +33,7 @@ Usage: nascent_rt_eu.py <all_coding.parquet> <histones.parquet> <rt.bigWig> <nas
                         <outdir> [--loci HIST1,HIST2]
 """
 import argparse
+import math
 from pathlib import Path
 
 import numpy as np
@@ -47,9 +47,8 @@ RD_CLUSTERS = ["HIST1", "HIST2", "HIST3", "HIST4"]
 RI_VARIANTS = ["H3-3A", "H3-3B", "H2AX", "H2AZ1", "H2AZ2"]
 REF_WINDOW = {"HIST1": (23_000_000, 33_000_000)}
 WIDTH = 10_000_000
-MATCH_ON = ["tpm", "rt"]   # percentile ranks among all scored genes
+MATCH_ON = ["tpm", "rt"]   # percentile ranks among the control pool genes
 K = 3
-N_PERM = 20_000
 MIN_RD = 3
 N_BINS = 400
 
@@ -86,11 +85,19 @@ def locus_genes(d, name, chrom, s, e):
     return g[~g.rd | (g.histone_cluster == name)]
 
 
+def pool_rank(v, pool):
+    """Percentile rank of each value among the control-pool values (mid-rank for ties), so the RD
+    genes are placed on the scale of the control pool."""
+    p = np.sort(pool)
+    lo, hi = np.searchsorted(p, v, "left"), np.searchsorted(p, v, "right")
+    return (lo + (hi - lo + 1) / 2) / len(p)
+
+
 def match(d, seed=0):
-    """K controls per RD gene, nearest on percentile ranks, without replacement (K rounds; in each
-    round the RD genes take their nearest unused control in a seeded random order)."""
-    r = d[MATCH_ON].rank(pct=True)
+    """K controls per RD gene, nearest on percentile ranks among the control pool, without replacement
+    (K rounds; in each round the RD genes take their nearest unused control in a seeded random order)."""
     pool = d[~d.rd & ~d.gene_name.isin(RI_VARIANTS)]
+    r = pd.DataFrame({c: pool_rank(d[c].to_numpy(), pool[c].to_numpy()) for c in MATCH_ON}, index=d.index)
     rd = d[d.rd]
     P, R = r.loc[pool.index].to_numpy(), r.loc[rd.index].to_numpy()
     D = np.sqrt(((R[:, None, :] - P[None, :, :]) ** 2).sum(-1))
@@ -108,22 +115,19 @@ def match(d, seed=0):
     return pd.DataFrame(rows)
 
 
-def perm_test(m, seed=0):
-    """Matched-set permutation: P (two-sided), floor flag, mean gap, share of RD genes below their controls."""
-    sets = [(grp.rd_timing.iat[0], grp.timing.to_numpy()) for _, grp in m.groupby("rd_gene")]
-    if len(sets) < MIN_RD:
-        return dict(p=np.nan, p_floor=False, gap=np.nan, frac_below=np.nan, n_rd_matched=len(sets))
-    gaps = np.array([r - c.mean() for r, c in sets])
-    rng = np.random.default_rng(seed)
-    null = np.zeros(N_PERM)
-    for r, c in sets:
-        v = np.r_[r, c]
-        pick = v[rng.integers(0, len(v), N_PERM)]
-        null += pick - (v.sum() - pick) / len(c)
-    null /= len(sets)
-    hits = np.sum(np.abs(null) >= abs(gaps.mean()))
-    return dict(p=(hits + 1) / (N_PERM + 1), p_floor=hits == 0, gap=gaps.mean(), frac_below=np.mean(gaps < 0),
-                n_rd_matched=len(sets))
+def mannwhitney(x, y):
+    """Two-sided Mann-Whitney U test of x against y: P; normal approximation, tie + continuity correction.
+    NaN when x has fewer than MIN_RD values."""
+    n1, n2 = len(x), len(y)
+    if n1 < MIN_RD:
+        return np.nan
+    r = pd.Series(np.concatenate([x, y])).rank().to_numpy()
+    u = r[:n1].sum() - n1 * (n1 + 1) / 2
+    _, t = np.unique(r, return_counts=True)
+    n = n1 + n2
+    s = math.sqrt(n1 * n2 / 12 * ((n + 1) - (t ** 3 - t).sum() / (n * (n - 1))))
+    z = (max(u, n1 * n2 - u) - n1 * n2 / 2 - 0.5) / s
+    return min(1.0, math.erfc(z / math.sqrt(2)))
 
 
 def main():
@@ -162,7 +166,7 @@ def main():
         mm = m[m.rd_gene.isin(g.gene_name[g.rd])]
         u = mm.drop_duplicates("gene_name")
         stats.append(dict(locus=n, n_rd=len(rd), median_rd=rd.median(), n_matched=len(u),
-                          median_matched=u.timing.median(), n_perm=N_PERM, **perm_test(mm)))
+                          median_matched=u.timing.median(), p=mannwhitney(rd.to_numpy(), u.timing.to_numpy())))
 
     win.to_csv(out / "windows.csv")
     pd.concat(prof).to_csv(out / "rt_profile.csv", index=False, float_format="%.5g")

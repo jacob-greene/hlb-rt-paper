@@ -87,7 +87,7 @@ process NASCENT_TIMING {
 }
 
 // HeLa RT and nascent timing at the histone loci, with the TPM+RT matched controls and the
-// permutation test, plus the genome-wide gene table: the tables of analysis.ipynb sections 2 and 3.
+// Mann-Whitney U test, plus the genome-wide gene table: the tables of analysis.ipynb sections 2 and 3.
 process NASCENT_TABLES {
     label 'medium'
     publishDir "${params.outdir}", mode: 'copy'
