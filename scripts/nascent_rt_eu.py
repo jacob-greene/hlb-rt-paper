@@ -7,13 +7,15 @@ Genes: protein-coding genes with a nascent timing value and a total EU-RNA TPM >
 (total TPM = mean TPM over the early, mid and late S-phase libraries; MT-* genes excluded,
 see nascent_timing.py).
 
-TPM+RT matched controls: for each RD histone gene, the K nearest non-RD genes genome-wide with
-|d log10 total TPM| <= 0.1 and |d RT| <= 0.1 (Euclidean distance in caliper units; drawn with
-replacement; replication-independent histone variant genes are left out of the pool).
+TPM+RT matched controls: each RD histone gene gets K = 3 control genes genome-wide, without
+replacement, by Euclidean distance on the percentile ranks of total TPM and RT among all scored
+genes. In each of K rounds the RD genes, in a seeded random order, each take their nearest unused
+control. Pool: non-RD genes minus the replication-independent histone variant genes. This is the
+TPM + RT control group of analysis.ipynb section 4 (match_no_replacement), so both use one set.
 
-Test (gene-level): two-sided matched-set permutation test. Each RD gene and its k controls form
+Test (gene-level): two-sided matched-set permutation test. Each RD gene and its K controls form
 one set. Statistic: mean over sets of (RD timing - mean control timing). Null: in each set the RD
-label goes to one of the k + 1 genes at random (N_PERM draws). When no draw reaches the observed
+label goes to one of the K + 1 genes at random (N_PERM draws). When no draw reaches the observed
 value, P is reported as < 1 / N_PERM (p_floor = True).
 
 Windows: HIST1 is chr6:23-33 Mb (Meryet-Figuiere et al. 2014, Fig. 3D); the other loci are
@@ -45,8 +47,8 @@ RD_CLUSTERS = ["HIST1", "HIST2", "HIST3", "HIST4"]
 RI_VARIANTS = ["H3-3A", "H3-3B", "H2AX", "H2AZ1", "H2AZ2"]
 REF_WINDOW = {"HIST1": (23_000_000, 33_000_000)}
 WIDTH = 10_000_000
-CALIPER = {"log_tpm": 0.1, "rt": 0.1}
-K = 5
+MATCH_ON = ["tpm", "rt"]   # percentile ranks among all scored genes
+K = 3
 N_PERM = 20_000
 MIN_RD = 3
 N_BINS = 400
@@ -84,20 +86,25 @@ def locus_genes(d, name, chrom, s, e):
     return g[~g.rd | (g.histone_cluster == name)]
 
 
-def match(d):
-    """Up to K nearest non-RD genes inside the calipers, per RD gene (with replacement)."""
+def match(d, seed=0):
+    """K controls per RD gene, nearest on percentile ranks, without replacement (K rounds; in each
+    round the RD genes take their nearest unused control in a seeded random order)."""
+    r = d[MATCH_ON].rank(pct=True)
     pool = d[~d.rd & ~d.gene_name.isin(RI_VARIANTS)]
-    cols, w = list(CALIPER), np.array(list(CALIPER.values()))
-    P = pool[cols].to_numpy()
+    rd = d[d.rd]
+    P, R = r.loc[pool.index].to_numpy(), r.loc[rd.index].to_numpy()
+    D = np.sqrt(((R[:, None, :] - P[None, :, :]) ** 2).sum(-1))
+    used = np.zeros(len(pool), bool)
+    rng = np.random.default_rng(seed)
     rows = []
-    for _, r in d[d.rd].iterrows():
-        dz = np.abs(P - r[cols].to_numpy(float)) / w
-        ok = np.flatnonzero((dz <= 1).all(1))
-        dist = np.sqrt((dz[ok] ** 2).sum(1))
-        for j, dd in zip(ok[np.argsort(dist)[:K]], np.sort(dist)[:K]):
-            c = pool.iloc[j]
-            rows.append(dict(rd_gene=r.gene_name, cluster=r.histone_cluster, rd_timing=r.timing,
-                             gene_name=c.gene_name, timing=c.timing, distance=dd, log_tpm=c.log_tpm, rt=c.rt))
+    for _ in range(K):
+        for i in rng.permutation(len(rd)):
+            dist = np.where(used, np.inf, D[i])
+            j = int(np.argmin(dist))
+            used[j] = True
+            a, c = rd.iloc[i], pool.iloc[j]
+            rows.append(dict(rd_gene=a.gene_name, cluster=a.histone_cluster, rd_timing=a.timing,
+                             gene_name=c.gene_name, timing=c.timing, distance=dist[j], tpm=c.tpm, rt=c.rt))
     return pd.DataFrame(rows)
 
 
